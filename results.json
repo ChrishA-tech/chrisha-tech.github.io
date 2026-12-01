@@ -1,0 +1,112 @@
+{
+  "audit": {
+    "raw_rows": 1234,
+    "excluded_missing_date_or_label_or_id": 56,
+    "sha256": "845e1ab6ba1aa142e436a696f657bf9127ce9011844628bffcb6fb77b8d77647",
+    "train_rows": 963,
+    "test_rows": 215,
+    "train_from": "2014-03-18",
+    "train_to": "2016-06-13",
+    "test_from": "2016-08-20",
+    "test_to": "2017-04-12",
+    "holdout_dates": 7
+  },
+  "ranking": {
+    "Uniform": {
+      "rows": 215,
+      "slots": 67,
+      "attendees_selected": 44.17999999999999,
+      "no_shows_selected": 22.820000000000007,
+      "attendees_outside_cutoff": 96.82000000000001,
+      "precision": 0.6594029850746268,
+      "recall": 0.3133333333333333,
+      "auc": 0.5,
+      "average_precision": 0.6558139534883721,
+      "brier": 0.2266635290079333
+    },
+    "Format only": {
+      "rows": 215,
+      "slots": 67,
+      "attendees_selected": 44.17999999999999,
+      "no_shows_selected": 22.820000000000007,
+      "attendees_outside_cutoff": 96.82000000000001,
+      "precision": 0.6594029850746268,
+      "recall": 0.3133333333333333,
+      "auc": 0.517155453325666,
+      "average_precision": 0.6685763213586918,
+      "brier": 0.24165536459431694
+    },
+    "Format + logistics": {
+      "rows": 215,
+      "slots": 67,
+      "attendees_selected": 48.78034655722753,
+      "no_shows_selected": 18.21965344277247,
+      "attendees_outside_cutoff": 92.21965344277247,
+      "precision": 0.7280648739884706,
+      "recall": 0.34595990466118814,
+      "auc": 0.6244009967414224,
+      "average_precision": 0.7209399900306331,
+      "brier": 0.21490144759847568
+    }
+  },
+  "slices": {
+    "Scheduled": {
+      "rows": 41,
+      "observed": 0.7073170731707317,
+      "predicted": 0.7240489383721397
+    },
+    "Scheduled walk-in": {
+      "rows": 63,
+      "observed": 0.6349206349206349,
+      "predicted": 0.6092585230820413
+    },
+    "Walk-in": {
+      "rows": 111,
+      "observed": 0.6486486486486487,
+      "predicted": 0.5586860441504543
+    },
+    "Logistics partly observed": {
+      "rows": 175,
+      "observed": 0.7085714285714285,
+      "predicted": 0.6594510928442289
+    },
+    "All logistics unknown": {
+      "rows": 40,
+      "observed": 0.425,
+      "predicted": 0.3669875770096683
+    }
+  },
+  "precision_delta_ci_vs_uniform": [
+    0.018045538199120154,
+    0.15831173231269866
+  ],
+  "precision_delta_ci_vs_format": [
+    0.018045538199120154,
+    0.15831173231269866
+  ],
+  "dates_worse_than_uniform": 0,
+  "worst_batch": {
+    "date": "2016-12-04",
+    "rows": 86,
+    "slots": 26,
+    "model_hits": 17.837209302325572,
+    "uniform_hits": 17.837209302325572
+  },
+  "capacity_sensitivity": {
+    "0.15": {
+      "Uniform": 0.6658272425249168,
+      "Format only": 0.6658272425249168,
+      "Format + logistics": 0.7340889844309816
+    },
+    "0.3": {
+      "Uniform": 0.6594029850746268,
+      "Format only": 0.6594029850746268,
+      "Format + logistics": 0.7280648739884706
+    },
+    "0.5": {
+      "Uniform": 0.6572177589852009,
+      "Format only": 0.6572177589852009,
+      "Format + logistics": 0.7140965807810727
+    }
+  }
+}
