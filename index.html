@@ -421,6 +421,16 @@ html.ink-transition::view-transition-new(root){mix-blend-mode:normal}
 html.ink-transition::view-transition-old(root){z-index:1}
 html.ink-transition::view-transition-new(root){z-index:2;clip-path:var(--ink-start)}
 
+
+/* ---------- v4 transition upgrade ---------- */
+html{scroll-behavior:smooth}
+.rv{transition:opacity .8s cubic-bezier(.22,.7,.2,1),transform .8s cubic-bezier(.22,.7,.2,1)}
+.rv:not(.in){transform:translateY(30px) scale(.99)}
+.certs .cert{transition:transform .35s cubic-bezier(.22,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.certs .cert:hover{transform:translateY(-4px)}
+.certs .cert a{color:var(--ink2);border-bottom:1px solid currentColor;white-space:nowrap;text-decoration:none}
+.certs .cert a:hover{color:var(--ink)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{transition:none}.rv:not(.in){transform:none}}
 </style>
 <link rel="stylesheet" href="/skills/catalog.css">
 <script defer src="/skills/catalog.js"></script>
@@ -573,10 +583,10 @@ html.ink-transition::view-transition-new(root){z-index:2;clip-path:var(--ink-sta
     <div class="certs rv">
       <div class="cert"><b>UiPath Solution Architect</b><span>Professional certification</span></div>
       <div class="cert"><b>UiPath Advanced Developer</b><span>Also RPA Developer Foundation and Orchestrator</span></div>
-      <div class="cert"><b>Microsoft SQL Server</b><span>AI/ML for GeoData Analysis</span></div>
+      <div class="cert"><b>ISRO · IIRS</b><span>AI/ML for Geodata Analysis — online course, Indian Institute of Remote Sensing (ISRO, Dept of Space). <a href="certs/isro-iirs-aiml-geodata.pdf" target="_blank" rel="noopener">View certificate ↗</a></span></div>
       <div class="cert"><b>Bending Spoons First Venture</b><span>Applied with an analysis of BSP's SEC filings, 2026</span></div>
-      <div class="cert"><b>Goldman Sachs</b><span>Risk fundamentals, client profile assessment and real estate investment evaluation</span></div>
-      <div class="cert"><b>Blackbird</b><span>GitHub collaboration, code verification and product–market fit</span></div>
+      <div class="cert"><b>Goldman Sachs — Risk</b><span>Risk management &amp; assessment, quantitative analysis, financial literacy, decision-making and critical thinking. <a href="certs/goldman-sachs-risk.pdf" target="_blank" rel="noopener">View certificate ↗</a></span></div>
+      <div class="cert"><b>Blackbird — Software Engineering</b><span>GitHub collaboration, code verification and product–market fit; system design, AWS &amp; cloud computing, JavaScript &amp; frontend, test automation, A/B testing, product analytics, Agile and version control. <a href="certs/blackbird-software-engineering.pdf" target="_blank" rel="noopener">View certificate ↗</a></span></div>
       <div class="cert"><b>Languages</b><span>English (fluent), Tamil (native)</span></div>
     </div>
   </div>
@@ -673,9 +683,16 @@ const PROJECTS=[
   {cat:"Deep Learning",title:"Deep Learning Suite",met:"4 tasks · one Lightning harness · LoRA 7.3% params",desc:"A modality-agnostic PyTorch Lightning framework: one shared harness across vision (CNN 98.1%), time-series (LSTM), text (Transformer 95.5%) and recommendation, with LoRA from scratch and ONNX on every task.",stack:["PyTorch","Lightning","LoRA","Transformers","ONNX","CI"],repo:"deep-learning-suite",cs:"dlsuite"},
   {cat:"Growth Experimentation",title:"Growth Experimentation Platform",met:"+5.9 pp activation · 9× faster decisions",desc:"End-to-end growth stack on 70,645 product events: Pub/Sub-style streaming into a dbt warehouse (BigQuery dialect), funnel and cohort marts, and an experimentation engine with power/MDE, CUPED and sequential testing.",stack:["dbt","BigQuery","Pub/Sub","CUPED","mSPRT","Streamlit"],repo:"growth-experimentation-platform",cs:"growth"},
   {cat:"Sports Forecasting",title:"Premier League Match Forecasting",met:"RPS 0.1996 · 1,140 held-out matches",desc:"Probabilistic 1X2 forecasts over 15 seasons (5,700 matches) with margin-aware Elo, time-decayed Dixon-Coles, a LightGBM stack and a 3-model ensemble on leak-free walk-forward splits, plus a mid-season Monte Carlo title race.",stack:["Elo","Dixon-Coles","LightGBM","Monte Carlo","RPS"],repo:"football-forecasting",cs:"football"},
-  {cat:"Credit Risk (R)",title:"Credit-Risk Modelling in R",met:"GAM AUC 0.766 · 24% lower expected loss",desc:"German Credit (1,000 loans) in R: logistic, L1-regularised glmnet and a GAM compared on a held-out split, then a cost-sensitive 5:1 decision threshold that cuts expected loss from 231 to 175.",stack:["R","glmnet","mgcv GAM","pROC","R Markdown"],repo:"r-credit-risk",cs:"creditr"}
+  {cat:"Credit Risk (R)",title:"Credit-Risk Modelling in R",met:"GAM AUC 0.766 · 24% lower expected loss",desc:"German Credit (1,000 loans) in R: logistic, L1-regularised glmnet and a GAM compared on a held-out split, then a cost-sensitive 5:1 decision threshold that cuts expected loss from 231 to 175.",stack:["R","glmnet","mgcv GAM","pROC","R Markdown"],repo:"r-credit-risk",cs:"creditr"},
+  {cat:"Data Engineering",title:"Live Earthquake Pipeline",met:"Event-driven · Cloud Run → Pub/Sub → BigQuery",desc:"An always-on GCP pipeline: Cloud Scheduler triggers a Cloud Run service every 10 minutes that polls the USGS feed and publishes each event to Pub/Sub; an authenticated push subscription writes to BigQuery with idempotent inserts and a latest-events view. Terraform IaC, Cloud Build CI/CD.",stack:["Cloud Run","Pub/Sub","BigQuery","Terraform","Cloud Build"],repo:"gcp-live-earthquakes",cs:"earthquake"}
 ];
 const CASES={
+  earthquake:{title:"Live Earthquake Data Pipeline",tag:"Event-driven data engineering",repo:"gcp-live-earthquakes",
+    kpis:[[10,"min","poll cadence",0],[30,"d","BigQuery retention",0],[1,"","row per event (dedup)",0]],
+    steps:["Cloud Scheduler (10-min)","Cloud Run /poll","USGS GeoJSON feed","Pub/Sub topic","Push → Cloud Run /push","BigQuery + latest view"],
+    rows:[["Problem","Ingest a live, changing public feed continuously and reliably, with no manual steps and no duplicate rows."],["Pipeline","Cloud Scheduler triggers a Cloud Run service every 10 minutes that fetches the USGS all-hour feed and publishes one Pub/Sub message per feature; an authenticated push subscription calls the ingestion endpoint, which writes to BigQuery."],["Idempotency","Overlapping polls and Pub/Sub retries can duplicate events, so the writer supplies a best-effort streaming insert ID and a <strong>latest_events</strong> view returns one row per USGS event ID, ordered by revision time."],["Infra","All infrastructure is provisioned with Terraform and shipped through Cloud Build; it also runs fully locally with no GCP account for development."]],
+    bars:{t:"Pipeline stages per 10-minute cycle",u:"",max:6,dp:0,d:[["Poll",1],["Publish",2],["Push",3],["Write",4]]},
+    limits:["An empty feed is a valid result; the local workflow needs no GCP account and incurs no cost."]},
   growth:{title:"Growth Experimentation Platform",tag:"Growth & experimentation",repo:"growth-experimentation-platform",
     kpis:[[5.9,"pp","activation lift (95% CI 4.9–6.9)",1],[9,"×","faster decision vs fixed horizon",0],[70645,"","product events",0]],
     steps:["Product-event stream","Pub/Sub-style landing","dbt marts (BigQuery dialect)","Funnel & cohort analytics","Experiment engine","Streamlit growth app"],
@@ -871,7 +888,7 @@ const CASES={
     limits:["No HuggingFace or torchvision access, so LoRA is implemented from scratch and vision uses bundled digits.","Models are small by design; the harness, not leaderboard numbers, is the point."]}
 };
 
-const CASE_ORDER=["voltflex","gridguard-uk","railpulse-uk","aquasentinel-uk","harvestshield-uk","ae-watch-uk","retail","uplift","retention","reviews","filings","fraud","azure","pfa","macro","finmine","rag","bending","garment","lgguard","llmguard","finrisk","cpi","oil","fdetect","qlora","insurance","leetforge","geo","modelgrid","dqm","dbt","logs","growth","football","creditr"];
+const CASE_ORDER=["voltflex","gridguard-uk","railpulse-uk","aquasentinel-uk","harvestshield-uk","ae-watch-uk","retail","uplift","retention","reviews","filings","fraud","azure","pfa","macro","finmine","rag","bending","garment","lgguard","llmguard","finrisk","cpi","oil","fdetect","qlora","insurance","leetforge","geo","modelgrid","dqm","dbt","logs","growth","football","creditr","earthquake"];
 let caseCur=null, caseOpener=null;
 function openCase(key,opener){
   const dlg=document.getElementById("caseDlg"), c=CASES[key]; if(!c) return;
@@ -1126,8 +1143,8 @@ function openCase(key,opener){
 
 /* ---------- project cards ---------- */
 (function(){
-  const PTAGS=["ml","ml",...Array(5).fill("ml"),"ml llm mlops fin","ml","ml","llm ml","llm mlops fin","ml mlops fin","ml","llm fin","ml fin","llm","fin","ml mlops fin","ml mlops","ml","ml mlops","ml","ml fin"];
-  const BIG=["9.9%","",...Array(5).fill(""),"£2.5k/wk","+7.7pp","43.5%","0 vs 6","97.9%","0.994","0.868","0.87×","0.885","0.94","+126%","121 ms","","","+5.9pp","54.8%","−24% loss"];
+  const PTAGS=["ml","ml",...Array(5).fill("ml"),"ml llm mlops fin","ml","ml","llm ml","llm mlops fin","ml mlops fin","ml","llm fin","ml fin","llm","fin","ml mlops fin","ml mlops","ml","ml mlops","ml","ml fin","mlops"];
+  const BIG=["9.9%","",...Array(5).fill(""),"£2.5k/wk","+7.7pp","43.5%","0 vs 6","97.9%","0.994","0.868","0.87×","0.885","0.94","+126%","121 ms","","","+5.9pp","54.8%","−24% loss","10-min"];
   const g=document.getElementById("pgrid");
   g.innerHTML=PROJECTS.map((p,i)=>{ const bars=Array.from({length:7},(_,k)=>`<i style="height:${30+((i*37+k*53)%70)}%"></i>`).join("");
     return `<article class="pj trace rv" tabindex="0" role="button" data-case="${p.cs}" data-tags="${PTAGS[i]||""}" aria-label="${esc(p.title)}: open case study">
