@@ -431,11 +431,25 @@ html{scroll-behavior:smooth}
 .certs .cert a{color:var(--ink2);border-bottom:1px solid currentColor;white-space:nowrap;text-decoration:none}
 .certs .cert a:hover{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{transition:none}.rv:not(.in){transform:none}}
+/* ===== v9: WebGL 3D background · symbiote theme morph · apple smoothness ===== */
+#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none;display:block;opacity:0;transition:opacity 1.4s ease}
+body.ready #bg3d{opacity:1}
+.hero{background:transparent!important}
+.hero .codebg{opacity:.045}
+#symb{position:fixed;inset:0;width:100%;height:100%;z-index:399;pointer-events:none;display:block;opacity:0;visibility:hidden;filter:url(#goo) contrast(1.05)}
+#symb.on{opacity:1;visibility:visible}
+html.symb-swap,html.symb-swap *{transition:none!important}
+.btn,.pill,.send{will-change:transform}
+@media (prefers-reduced-motion:reduce){#bg3d{opacity:.3!important;transition:none}#symb{display:none}}
+@media (max-width:640px){#bg3d{opacity:.7}}
 </style>
 <link rel="stylesheet" href="/skills/catalog.css">
 <script defer src="/skills/catalog.js"></script>
 </head>
 <body class="loading">
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<canvas id="symb" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -12" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></defs></svg>
 <div class="loader" id="loader" aria-hidden="true"><span class="cur t"></span><span class="cur b"></span>
   <div class="ld-in"><div class="ld-top"><span class="ld-name"><span>Chrish Pep Felix A</span></span><span class="ld-name"><span>AI &amp; ML Engineer · Liverpool</span></span></div>
   <div><div class="ld-mid"><div class="ld-num"><span id="ldNum">0</span><i>%</i></div><div class="ld-msg" id="ldMsg">Loading modules</div></div><div class="ld-bar"><i id="ldBar"></i></div></div>
@@ -601,6 +615,7 @@ html{scroll-behavior:smooth}
       <div class="clinks"><a href="tel:+447587872769">+44 7587 872769</a><a href="https://www.linkedin.com/in/chrish-pep-felix" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/ChrishA-tech" target="_blank" rel="noopener">GitHub ↗</a><button type="button" id="copyEmail" style="font-size:14px;color:var(--ink2)">Copy email</button></div>
     </div>
     <form class="rv" id="form" novalidate>
+      <input type="text" id="company" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
       <div class="f2">
         <div class="fld"><label for="fn">Your name</label><input id="fn" autocomplete="name" required><div class="err" id="fn-err"></div></div>
         <div class="fld"><label for="em">Email address</label><input id="em" type="email" autocomplete="email" required><div class="err" id="em-err"></div></div>
@@ -610,7 +625,7 @@ html{scroll-behavior:smooth}
       <div class="err" id="ok-err" style="margin-top:-14px"></div>
       <button class="btn solid send" type="submit">Send message ↗</button>
       <div class="done" id="done" hidden></div>
-      <p class="fnote">Sending opens your email app with the message filled in. Nothing is stored on this site.</p>
+      <p class="fnote">Your message is sent straight to Chrish's inbox. He'll reply to the email you give.</p>
     </form>
   </div>
 </section>
@@ -684,7 +699,8 @@ const PROJECTS=[
   {cat:"Growth Experimentation",title:"Growth Experimentation Platform",met:"+5.9 pp activation · 9× faster decisions",desc:"End-to-end growth stack on 70,645 product events: Pub/Sub-style streaming into a dbt warehouse (BigQuery dialect), funnel and cohort marts, and an experimentation engine with power/MDE, CUPED and sequential testing.",stack:["dbt","BigQuery","Pub/Sub","CUPED","mSPRT","Streamlit"],repo:"growth-experimentation-platform",cs:"growth"},
   {cat:"Sports Forecasting",title:"Premier League Match Forecasting",met:"RPS 0.1996 · 1,140 held-out matches",desc:"Probabilistic 1X2 forecasts over 15 seasons (5,700 matches) with margin-aware Elo, time-decayed Dixon-Coles, a LightGBM stack and a 3-model ensemble on leak-free walk-forward splits, plus a mid-season Monte Carlo title race.",stack:["Elo","Dixon-Coles","LightGBM","Monte Carlo","RPS"],repo:"football-forecasting",cs:"football"},
   {cat:"Credit Risk (R)",title:"Credit-Risk Modelling in R",met:"GAM AUC 0.766 · 24% lower expected loss",desc:"German Credit (1,000 loans) in R: logistic, L1-regularised glmnet and a GAM compared on a held-out split, then a cost-sensitive 5:1 decision threshold that cuts expected loss from 231 to 175.",stack:["R","glmnet","mgcv GAM","pROC","R Markdown"],repo:"r-credit-risk",cs:"creditr"},
-  {cat:"Data Engineering",title:"Live Earthquake Pipeline",met:"Event-driven · Cloud Run → Pub/Sub → BigQuery",desc:"An always-on GCP pipeline: Cloud Scheduler triggers a Cloud Run service every 10 minutes that polls the USGS feed and publishes each event to Pub/Sub; an authenticated push subscription writes to BigQuery with idempotent inserts and a latest-events view. Terraform IaC, Cloud Build CI/CD.",stack:["Cloud Run","Pub/Sub","BigQuery","Terraform","Cloud Build"],repo:"gcp-live-earthquakes",cs:"earthquake"}
+  {cat:"Data Engineering",title:"Live Earthquake Pipeline",met:"Event-driven · Cloud Run → Pub/Sub → BigQuery",desc:"An always-on GCP pipeline: Cloud Scheduler triggers a Cloud Run service every 10 minutes that polls the USGS feed and publishes each event to Pub/Sub; an authenticated push subscription writes to BigQuery with idempotent inserts and a latest-events view. Terraform IaC, Cloud Build CI/CD.",stack:["Cloud Run","Pub/Sub","BigQuery","Terraform","Cloud Build"],repo:"gcp-live-earthquakes",cs:"earthquake"},
+  {cat:"Agentic AI · Healthcare",title:"CareFlow NHS",met:"8 agents · 330 skills · 85% safety gate",desc:"An agentic LLM care-navigator for NHS waiting times: one orchestrator plus 8 specialist agents and a 330-skill catalogue run a patient journey end to end. LangGraph/FastAPI backend with a deterministic rules fallback, an 85% confidence gate that pauses and escalates to a clinician, 5-layer error handling and 19 tests. Synthetic data only — a prototype, not a medical device.",stack:["LangGraph","FastAPI","Pydantic","FHIR R4","pytest"],repo:"careflow-nhs",cs:"careflow"}
 ];
 const CASES={
   earthquake:{title:"Live Earthquake Data Pipeline",tag:"Event-driven data engineering",repo:"gcp-live-earthquakes",
@@ -693,6 +709,11 @@ const CASES={
     rows:[["Problem","Ingest a live, changing public feed continuously and reliably, with no manual steps and no duplicate rows."],["Pipeline","Cloud Scheduler triggers a Cloud Run service every 10 minutes that fetches the USGS all-hour feed and publishes one Pub/Sub message per feature; an authenticated push subscription calls the ingestion endpoint, which writes to BigQuery."],["Idempotency","Overlapping polls and Pub/Sub retries can duplicate events, so the writer supplies a best-effort streaming insert ID and a <strong>latest_events</strong> view returns one row per USGS event ID, ordered by revision time."],["Infra","All infrastructure is provisioned with Terraform and shipped through Cloud Build; it also runs fully locally with no GCP account for development."]],
     bars:{t:"Pipeline stages per 10-minute cycle",u:"",max:6,dp:0,d:[["Poll",1],["Publish",2],["Push",3],["Write",4]]},
     limits:["An empty feed is a valid result; the local workflow needs no GCP account and incurs no cost."]},
+  careflow:{title:"CareFlow NHS",tag:"Agentic AI · healthcare",repo:"careflow-nhs",
+    kpis:[[8,"","specialist agents + orchestrator",0],[330,"","skill catalogue",0],[19,"","tests passing",0]],
+    steps:["Patient request","Triage + red-flag scan","85% confidence gate","Scheduling & diagnostics","Safety-checked actions","FHIR R4 write-back"],
+    rows:[["Problem","NHS waits are driven as much by coordination — wrong referrals, empty slots, blocked beds — as by capacity. Can an agentic system run one patient journey end to end, safely?"],["Design","One orchestrator LLM plus 8 specialist agents (Triage, Scheduling, A&E Flow, Capacity, Diagnostics, Discharge, Communications, Safety) and a 330-skill catalogue, as a LangGraph StateGraph with a FastAPI <strong>POST /journey</strong> endpoint."],["Safety gate","Below <strong>85% confidence</strong> on triage or booking the journey pauses and escalates to a clinician — it never books, messages or refers on its own. Enforced in code and tested."],["Resilience","Five layers — prevent, detect, contain, recover, escalate — recover a taken slot, queue an EPR write-back on timeout, and safe-stop on low confidence. 19 tests pass with no API key via a deterministic rules fallback."]],
+    limits:["Synthetic patients only — no live NHS connection and no patient-level data. A prototype, not a medical device and not for clinical use.","Live deployment would need a partner trust, GP Connect / FHIR, a DPIA and DCB0129 / DCB0160 safety cases — scoped in the shadow-mode pilot proposal, not built."]},
   growth:{title:"Growth Experimentation Platform",tag:"Growth & experimentation",repo:"growth-experimentation-platform",
     kpis:[[5.9,"pp","activation lift (95% CI 4.9–6.9)",1],[9,"×","faster decision vs fixed horizon",0],[70645,"","product events",0]],
     steps:["Product-event stream","Pub/Sub-style landing","dbt marts (BigQuery dialect)","Funnel & cohort analytics","Experiment engine","Streamlit growth app"],
@@ -888,7 +909,7 @@ const CASES={
     limits:["No HuggingFace or torchvision access, so LoRA is implemented from scratch and vision uses bundled digits.","Models are small by design; the harness, not leaderboard numbers, is the point."]}
 };
 
-const CASE_ORDER=["voltflex","gridguard-uk","railpulse-uk","aquasentinel-uk","harvestshield-uk","ae-watch-uk","retail","uplift","retention","reviews","filings","fraud","azure","pfa","macro","finmine","rag","bending","garment","lgguard","llmguard","finrisk","cpi","oil","fdetect","qlora","insurance","leetforge","geo","modelgrid","dqm","dbt","logs","growth","football","creditr","earthquake"];
+const CASE_ORDER=["voltflex","gridguard-uk","railpulse-uk","aquasentinel-uk","harvestshield-uk","ae-watch-uk","retail","uplift","retention","reviews","filings","fraud","azure","pfa","macro","finmine","rag","bending","garment","lgguard","llmguard","finrisk","cpi","oil","fdetect","qlora","insurance","leetforge","geo","modelgrid","dqm","dbt","logs","growth","football","creditr","earthquake","careflow"];
 let caseCur=null, caseOpener=null;
 function openCase(key,opener){
   const dlg=document.getElementById("caseDlg"), c=CASES[key]; if(!c) return;
@@ -1143,8 +1164,8 @@ function openCase(key,opener){
 
 /* ---------- project cards ---------- */
 (function(){
-  const PTAGS=["ml","ml",...Array(5).fill("ml"),"ml llm mlops fin","ml","ml","llm ml","llm mlops fin","ml mlops fin","ml","llm fin","ml fin","llm","fin","ml mlops fin","ml mlops","ml","ml mlops","ml","ml fin","mlops"];
-  const BIG=["9.9%","",...Array(5).fill(""),"£2.5k/wk","+7.7pp","43.5%","0 vs 6","97.9%","0.994","0.868","0.87×","0.885","0.94","+126%","121 ms","","","+5.9pp","54.8%","−24% loss","10-min"];
+  const PTAGS=["ml","ml",...Array(5).fill("ml"),"ml llm mlops fin","ml","ml","llm ml","llm mlops fin","ml mlops fin","ml","llm fin","ml fin","llm","fin","ml mlops fin","ml mlops","ml","ml mlops","ml","ml fin","mlops","llm ml"];
+  const BIG=["9.9%","",...Array(5).fill(""),"£2.5k/wk","+7.7pp","43.5%","0 vs 6","97.9%","0.994","0.868","0.87×","0.885","0.94","+126%","121 ms","","","+5.9pp","54.8%","−24% loss","10-min","8 agents"];
   const g=document.getElementById("pgrid");
   g.innerHTML=PROJECTS.map((p,i)=>{ const bars=Array.from({length:7},(_,k)=>`<i style="height:${30+((i*37+k*53)%70)}%"></i>`).join("");
     return `<article class="pj trace rv" tabindex="0" role="button" data-case="${p.cs}" data-tags="${PTAGS[i]||""}" aria-label="${esc(p.title)}: open case study">
@@ -1192,12 +1213,26 @@ function openCase(key,opener){
   const check=id=>{ const el=document.getElementById(id), r=rules[id](el.value), ok=r===true; el.closest(".fld").classList.toggle("bad",!ok); el.setAttribute("aria-invalid",!ok); document.getElementById(id+"-err").textContent=ok?"":r; return ok; };
   const ok=document.getElementById("ok"), okErr=document.getElementById("ok-err");
   ok.addEventListener("change",()=>{ if(ok.checked) okErr.textContent=""; });
-  form.addEventListener("submit",e=>{ e.preventDefault(); const good=["fn","em","ms"].map(check); if(good.includes(false)){ form.querySelector('[aria-invalid="true"]').focus(); return; }
+  const ENDPOINT="https://formsubmit.co/ajax/chrishpepfelixa@gmail.com";
+  form.addEventListener("submit",async e=>{ e.preventDefault(); const good=["fn","em","ms"].map(check); if(good.includes(false)){ form.querySelector('[aria-invalid="true"]').focus(); return; }
     if(!ok.checked){ okErr.textContent="Please tick the box to give permission to be contacted."; ok.focus(); return; }
+    const btn=form.querySelector(".send"), label=btn.textContent;
     const body=`Hi Chrish,\n\n${ms.value.trim()}\n\n— ${fn.value.trim()}\n${em.value.trim()}`;
     const href=`mailto:chrishpepfelixa@gmail.com?subject=${encodeURIComponent("Portfolio enquiry from "+fn.value.trim())}&body=${encodeURIComponent(body)}`;
-    done.hidden=false; done.innerHTML=`Message ready. <a href="${href}">Open it in your email app</a> or <a href="#" id="cpy">copy it</a> and send it to chrishpepfelixa@gmail.com.`;
-    document.getElementById("cpy").onclick=ev=>{ ev.preventDefault(); copy(body,"Message copied"); }; location.href=href; });
+    btn.disabled=true; btn.textContent="Sending…";
+    try{
+      const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+        body:JSON.stringify({name:fn.value.trim(),email:em.value.trim(),message:ms.value.trim(),_subject:"Portfolio enquiry from "+fn.value.trim(),_template:"table",_captcha:"false",_honey:form.querySelector("#company")?.value||""})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||String(j.success)==="false") throw new Error(j.message||"send failed");
+      ["fn","em","ms"].forEach(id=>document.getElementById(id).closest(".fld").style.display="none");
+      form.querySelector(".consent").style.display="none"; btn.style.display="none"; const fn2=form.querySelector(".fnote"); if(fn2) fn2.style.display="none";
+      done.hidden=false; done.innerHTML=`<b>Message sent.</b> Thanks ${esc(fn.value.trim())} — Chrish will reply to ${esc(em.value.trim())} soon.`; say("Message sent");
+    }catch(err){
+      btn.disabled=false; btn.textContent=label;
+      done.hidden=false; done.innerHTML=`Couldn't send automatically. <a href="${href}">Open it in your email app</a> or <a href="#" id="cpy">copy the message</a> and send it to chrishpepfelixa@gmail.com.`;
+      const c=document.getElementById("cpy"); if(c) c.onclick=ev=>{ ev.preventDefault(); copy(body,"Message copied"); };
+    } });
   document.getElementById("copyEmail").onclick=()=>copy("chrishpepfelixa@gmail.com","Email copied");
 })();
 
@@ -1342,6 +1377,135 @@ document.querySelectorAll(".stat b").forEach(b=>b.dataset.fin=b.textContent);
 document.querySelectorAll(".stat").forEach(s=>s.addEventListener("mouseenter",()=>{ const b=s.querySelector("b"); b.dataset.fin=b.dataset.fin||b.textContent; scramble(b); }));
 
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script>
+/* ===================== v9 engine ===================== */
+(function(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- WebGL 3D animated background ---------- */
+  (function bg(){
+    const cv=document.getElementById("bg3d"); if(!cv) return;
+    let gl; try{ gl=cv.getContext("webgl",{antialias:false,alpha:false,depth:false,powerPreference:"low-power"}); }catch(e){}
+    if(!gl){ cv.style.display="none"; return; }
+    const vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    const fs=[
+      "precision highp float;",
+      "uniform vec2 u_res;uniform float u_t;uniform vec2 u_m;uniform float u_scroll;uniform float u_dark;",
+      "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+      "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=h(i),b=h(i+vec2(1,0)),c=h(i+vec2(0,1)),d=h(i+vec2(1,1));return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}",
+      "float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*n(p);p*=2.02;a*=.5;}return s;}",
+      "void main(){",
+      " vec2 uv=(gl_FragCoord.xy-.5*u_res)/u_res.y;",
+      " uv+=u_m*.10; uv.y+=u_scroll*.00018;",
+      " float t=u_t*.035;",
+      " vec2 q=vec2(fbm(uv*1.3+t),fbm(uv*1.3+vec2(5.2,1.3)-t));",
+      " vec2 r=vec2(fbm(uv*1.3+q*1.6+vec2(1.7,9.2)+t*.6),fbm(uv*1.3+q*1.6+vec2(8.3,2.8)-t*.6));",
+      " float f=fbm(uv*1.3+r*1.4);",
+      " float depth=smoothstep(.1,1.1,f+r.x*.4);",
+      " vec3 dBase=vec3(.047,.047,.055), lBase=vec3(.956,.953,.937);",
+      " vec3 base=mix(lBase,dBase,u_dark);",
+      " vec3 a1=vec3(.30,.76,1.0), a2=vec3(.56,.40,1.0), a3=vec3(1.0,.42,.33);",
+      " float amp=mix(.085,.16,u_dark);",
+      " vec3 col=base;",
+      " col+=a1*smoothstep(.40,.95,f)*amp;",
+      " col+=a2*smoothstep(.48,1.0,r.x)*amp*.95;",
+      " col+=a3*smoothstep(.66,1.05,q.y)*amp*.6;",
+      " col-=(1.-depth)*mix(.03,.07,u_dark);",
+      " float vig=smoothstep(1.35,.2,length(uv));",
+      " col=mix(base,col,.55+.45*vig);",
+      " gl_FragColor=vec4(col,1.);",
+      "}"
+    ].join("\n");
+    function sh(ty,src){const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+    const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.style.display="none";return;}
+    gl.useProgram(pr);
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const U={res:gl.getUniformLocation(pr,"u_res"),t:gl.getUniformLocation(pr,"u_t"),m:gl.getUniformLocation(pr,"u_m"),scroll:gl.getUniformLocation(pr,"u_scroll"),dark:gl.getUniformLocation(pr,"u_dark")};
+    let DPR=Math.min(innerWidth<760?1:1.25,devicePixelRatio||1);
+    function size(){cv.width=Math.floor(innerWidth*DPR);cv.height=Math.floor(innerHeight*DPR);gl.viewport(0,0,cv.width,cv.height);}
+    size();addEventListener("resize",size,{passive:true});
+    let mx=0,my=0,tmx=0,tmy=0;
+    if(!reduce) addEventListener("pointermove",e=>{tmx=(e.clientX/innerWidth-.5)*2;tmy=-(e.clientY/innerHeight-.5)*2;},{passive:true});
+    let vis=true; document.addEventListener("visibilitychange",()=>vis=!document.hidden);
+    const io=new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting));io.observe(cv);
+    const start=performance.now();
+    function frame(now){
+      requestAnimationFrame(frame);
+      if(!vis) return;
+      mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;
+      gl.uniform2f(U.res,cv.width,cv.height);
+      gl.uniform1f(U.t,reduce?0:(now-start)/1000);
+      gl.uniform2f(U.m,mx,my);
+      gl.uniform1f(U.scroll,scrollY);
+      gl.uniform1f(U.dark,document.documentElement.dataset.theme==="light"?0:1);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  /* ---------- full symbiote theme morph ---------- */
+  (function symb(){
+    const root=document.documentElement, tb=document.getElementById("themeBtn"), c=document.getElementById("symb");
+    if(!tb) return;
+    const flip=()=>{ const toLight=root.dataset.theme!=="light";
+      root.classList.add("symb-swap");
+      if(toLight) root.dataset.theme="light"; else delete root.dataset.theme;
+      tb.textContent=toLight?"☾":"☀"; tb.setAttribute("aria-label",toLight?"Switch to dark mode":"Switch to light mode");
+      try{localStorage.setItem("chrish-theme",toLight?"light":"dark");}catch(e){}
+      requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("symb-swap"))); };
+    let busy=false;
+    tb.onclick=()=>{
+      if(busy) return;
+      if(reduce||!c||!c.getContext){ flip(); return; }
+      busy=true;
+      const b=tb.getBoundingClientRect(), ox=b.left+b.width/2, oy=b.top+b.height/2;
+      const x=c.getContext("2d"), DPR=Math.min(2,devicePixelRatio||1), W=innerWidth, H=innerHeight;
+      c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);
+      c.classList.add("on");
+      const maxR=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy));
+      const N=22, body=[]; for(let i=0;i<N;i++){const a=i/N*6.2832+Math.random()*.4; body.push({a,sp:.62+Math.random()*.5,r0:70+Math.random()*130,dx:(Math.random()-.5)*2,dy:1+Math.random()*2});}
+      const T=44, tend=[]; for(let i=0;i<T;i++){const a=Math.random()*6.2832; tend.push({a,sp:1.15+Math.random()*.9,w:5+Math.random()*12,wob:Math.random()*6});}
+      const dur=1150, swapAt=.5, t0=performance.now(); let swapped=false;
+      (function run(now){
+        const p=Math.min(1,(now-t0)/dur);
+        x.clearRect(0,0,W,H); x.fillStyle="#08080a";
+        if(p<=swapAt){
+          const g=p/swapAt, grow=g*g*(3-2*g), front=maxR*1.18*grow;
+          tend.forEach(td=>{const rr=front*td.sp+Math.sin(now/110+td.wob)*22;x.beginPath();x.arc(ox+Math.cos(td.a)*rr,oy+Math.sin(td.a)*rr,Math.max(0,td.w),0,6.2832);x.fill();});
+          body.forEach(bb=>{const rr=front*bb.sp;x.beginPath();x.arc(ox+Math.cos(bb.a)*rr*.62,oy+Math.sin(bb.a)*rr*.62,bb.r0+front*.52,0,6.2832);x.fill();});
+          x.beginPath();x.arc(ox,oy,front*.85,0,6.2832);x.fill();
+        } else {
+          if(!swapped){swapped=true;flip();}
+          const g=(p-swapAt)/(1-swapAt), ease=g*g, k=1-ease, drip=ease*H*1.15;
+          tend.forEach(td=>{const rr=maxR*1.18*td.sp;x.beginPath();x.arc(ox+Math.cos(td.a)*rr,oy+Math.sin(td.a)*rr+drip*td.sp,Math.max(0,td.w*k),0,6.2832);x.fill();});
+          body.forEach(bb=>{const rr=maxR*1.18*bb.sp;x.beginPath();x.arc(ox+Math.cos(bb.a)*rr*.62+bb.dx*drip*.3,oy+Math.sin(bb.a)*rr*.62+drip*bb.dy*.5,(bb.r0+maxR*.52)*k,0,6.2832);x.fill();});
+          x.beginPath();x.arc(ox,oy+drip*.4,maxR*.85*k,0,6.2832);x.fill();
+        }
+        if(p<1){requestAnimationFrame(run);}
+        else{c.classList.remove("on");x.clearRect(0,0,W,H);busy=false;}
+      })(t0);
+    };
+  })();
+
+  /* ---------- apple-grade smoothness: lenis + magnetic ---------- */
+  function initSmooth(){
+    if(reduce) return;
+    if(window.Lenis){
+      const lenis=new Lenis({duration:1.15,easing:t=>1-Math.pow(1-t,3.2),smoothWheel:true,wheelMultiplier:.95});
+      function raf(t){lenis.raf(t);requestAnimationFrame(raf);} requestAnimationFrame(raf);
+      document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const id=a.getAttribute("href");if(id.length>1){const el=document.querySelector(id);if(el){e.preventDefault();lenis.scrollTo(el,{offset:-10});}}}));
+    }
+    document.querySelectorAll(".btn").forEach(el=>{
+      el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`;});
+      el.addEventListener("pointerleave",()=>{el.style.transform="";});
+    });
+  }
+  if(document.readyState!=="loading") setTimeout(initSmooth,60); else addEventListener("DOMContentLoaded",()=>setTimeout(initSmooth,60));
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+/* CareFlow/portfolio shared FX — 3D background + symbiote morph. Loaded on demo pages. */
+#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none;display:block;opacity:0;transition:opacity 1.4s ease}
+#bg3d.on{opacity:1}
+#symb{position:fixed;inset:0;width:100%;height:100%;z-index:3999;pointer-events:none;display:block;opacity:0;visibility:hidden;filter:url(#goo) contrast(1.05)}
+#symb.on{opacity:1;visibility:visible}
+html.symb-swap,html.symb-swap *{transition:none!important}
+@media (prefers-reduced-motion:reduce){#bg3d{opacity:.3!important;transition:none}#symb{display:none}}
+@media (max-width:640px){#bg3d{opacity:.72}}
