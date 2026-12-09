@@ -5,15 +5,10 @@
   "use strict";
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---- inject DOM: canvases + goo filter ---- */
+  /* ---- inject DOM: 3D background canvas ---- */
   function el(tag, id){ var e=document.createElement(tag); if(id) e.id=id; e.setAttribute("aria-hidden","true"); return e; }
-  var bg3d = el("canvas","bg3d"), symb = el("canvas","symb");
-  document.body.insertBefore(symb, document.body.firstChild);
+  var bg3d = el("canvas","bg3d");
   document.body.insertBefore(bg3d, document.body.firstChild);
-  var svgNS="http://www.w3.org/2000/svg";
-  var svg=document.createElementNS(svgNS,"svg"); svg.setAttribute("width","0"); svg.setAttribute("height","0"); svg.style.position="absolute"; svg.setAttribute("aria-hidden","true");
-  svg.innerHTML='<defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></defs>';
-  document.body.appendChild(svg);
 
   /* ---- WebGL 3D background ---- */
   (function(){
@@ -77,50 +72,7 @@
     })(start);
   })();
 
-  /* ---- full symbiote theme morph (only where a #themeBtn exists) ---- */
-  (function(){
-    var root=document.documentElement, obtn=document.getElementById("themeBtn");
-    if(!obtn) return;
-    // strip any existing theme handlers (onclick or addEventListener) by cloning
-    var tb=obtn.cloneNode(true); obtn.parentNode.replaceChild(tb,obtn);
-    function flip(){ var toLight=root.dataset.theme!=="light";
-      root.classList.add("symb-swap");
-      if(toLight) root.dataset.theme="light"; else delete root.dataset.theme;
-      tb.textContent=toLight?"☾":"☀"; tb.setAttribute("aria-label",toLight?"Switch to dark mode":"Switch to light mode");
-      try{localStorage.setItem("chrish-theme",toLight?"light":"dark");}catch(e){}
-      requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.remove("symb-swap");});}); }
-    var busy=false;
-    tb.onclick=function(){
-      if(busy) return;
-      if(reduce||!symb.getContext){ flip(); return; }
-      busy=true;
-      var b=tb.getBoundingClientRect(), ox=b.left+b.width/2, oy=b.top+b.height/2;
-      var x=symb.getContext("2d"), DPR=Math.min(2,devicePixelRatio||1), W=innerWidth, H=innerHeight;
-      symb.width=W*DPR;symb.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);
-      symb.classList.add("on");
-      var maxR=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy)), i;
-      var TN=32, tends=[]; for(i=0;i<TN;i++){ var ta=i/TN*6.2832+(Math.random()-.5)*.3; tends.push({a:ta,sp:.82+Math.random()*1.08,wob:.22+Math.random()*.62,freq:2.6+Math.random()*5.2,ph:Math.random()*6.2832,seg:18,w:5+Math.random()*12,br:Math.random()<.5?{at:.4+Math.random()*.3,da:(Math.random()-.5)*1.5}:null}); }
-      var dur=1300, reachEnd=.34, swapAt=.58, t0=performance.now(), swapped=false;
-      x.strokeStyle="#08080a"; x.lineCap="round"; x.lineJoin="round";
-      function strand(sx,sy,ang0,R,w,seg,freq,ph,wob,now,k){ var px=sx,py=sy; for(var i=1;i<=seg;i++){ var s=i/seg, d=s*R, ang=ang0+Math.sin(s*freq+ph+now*.005)*wob*(s*1.25), nx=sx+Math.cos(ang)*d, ny=sy+Math.sin(ang)*d; x.lineWidth=Math.max(1,w*2*(1-s*.9)*k); x.beginPath(); x.moveTo(px,py); x.lineTo(nx,ny); x.stroke(); px=nx; py=ny; } }
-      (function run(now){
-        var p=Math.min(1,(now-t0)/dur);
-        x.clearRect(0,0,W,H); x.fillStyle="#08080a";
-        var reachF=maxR*1.32, core=0, drip=0, k=1;
-        if(p<=reachEnd){ var g=p/reachEnd; reachF*=Math.pow(g,.55); core=maxR*.12*g; }
-        else if(p<=swapAt){ var g3=(p-reachEnd)/(swapAt-reachEnd); core=maxR*(.12+.98*g3*g3); }
-        else { if(!swapped){swapped=true;flip();} var g2=(p-swapAt)/(1-swapAt), e=g2*g2*(3-2*g2); k=1-e; drip=e*H*1.25; core=maxR*1.08*k; }
-        tends.forEach(function(td){ var R=reachF*td.sp, sy=oy+drip*td.sp;
-          strand(ox,sy,td.a,R,td.w,td.seg,td.freq,td.ph,td.wob,now,k);
-          if(td.br){ var bs=td.br.at, bang=td.a+Math.sin(bs*td.freq+td.ph+now*.005)*td.wob*(bs*1.25), bx=ox+Math.cos(bang)*(R*bs), by=sy+Math.sin(bang)*(R*bs);
-            strand(bx,by,bang+td.br.da,R*(1-bs),td.w*.6,(td.seg*.6)|0,td.freq*1.3,td.ph+1.6,td.wob*1.4,now,k); }
-        });
-        if(core>0){ x.beginPath(); x.arc(ox,oy+drip*.5,core,0,6.2832); x.fill(); }
-        if(p<1){requestAnimationFrame(run);}
-        else{symb.classList.remove("on");x.clearRect(0,0,W,H);busy=false;}
-      })(t0);
-    };
-  })();
+  /* theme morph: left to each page's own view-transition ink-bloom handler (reveals real content) */
 
   /* ---- apple-grade smoothness: lenis (dynamically loaded) + magnetic ---- */
   function magnetic(){
