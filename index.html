@@ -651,7 +651,7 @@ html.symb-swap,html.symb-swap *{transition:none!important}
 <button class="askbtn" id="askBtn" type="button" aria-expanded="false" aria-controls="chat"><span class="av">C</span><span class="lbl">Ask about Chrish</span><span class="dot" aria-hidden="true"></span></button>
 <div class="chat" id="chat" role="dialog" aria-label="Chrish's assistant">
   <header><span class="av">C.</span><div><b>Chrish's Assistant</b><small>Projects, skills &amp; experience</small></div><button type="button" id="chatClose" aria-label="Close assistant">×</button></header>
-  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="msgs" id="msgs" aria-live="polite" data-lenis-prevent></div>
   <div class="sugg" id="sugg"></div>
   <form id="chatForm"><input id="chatIn" placeholder="Ask about Chrish..." aria-label="Ask a question" autocomplete="off"><button type="submit" aria-label="Send">↑</button></form>
   <p class="disc">Answers come from a fixed set Chrish wrote. For anything else, email him.</p>
@@ -659,7 +659,7 @@ html.symb-swap,html.symb-swap *{transition:none!important}
 
 <dialog id="caseDlg" aria-labelledby="caseTitle">
   <div class="dlg-head"><div><span class="dlg-tag" id="caseTag"></span><h3 id="caseTitle">Case study</h3></div><button class="x" id="closeDlg" aria-label="Close case study">×</button></div>
-  <div class="dlg-body" id="caseBody"></div>
+  <div class="dlg-body" id="caseBody" data-lenis-prevent></div>
   <div class="dlg-foot"><button type="button" class="dnav" id="casePrev">← Previous</button><span id="caseCount"></span><button type="button" class="dnav" id="caseNext">Next →</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
