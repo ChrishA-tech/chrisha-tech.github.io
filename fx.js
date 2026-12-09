@@ -86,7 +86,7 @@
     var s=document.createElement("script");
     s.src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js";
     s.onload=function(){ if(!window.Lenis) return;
-      var lenis=new Lenis({duration:1.15,easing:function(t){return 1-Math.pow(1-t,3.2);},smoothWheel:true,wheelMultiplier:.95});
+      var lenis=new Lenis({duration:1.5,easing:function(t){return t===1?1:1-Math.pow(2,-10*t);},smoothWheel:true,wheelMultiplier:1,touchMultiplier:1.6});
       (function raf(t){lenis.raf(t);requestAnimationFrame(raf);})(0);
       document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var id=a.getAttribute("href");if(id.length>1){var t=document.querySelector(id);if(t){e.preventDefault();lenis.scrollTo(t,{offset:-10});}}});});
     };
