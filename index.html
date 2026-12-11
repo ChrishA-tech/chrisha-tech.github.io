@@ -431,6 +431,55 @@ html{scroll-behavior:smooth}
 .certs .cert a{color:var(--ink2);border-bottom:1px solid currentColor;white-space:nowrap;text-decoration:none}
 .certs .cert a:hover{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{transition:none}.rv:not(.in){transform:none}}
+/* ===== v10: interaction layer — progress · skeletons · input feedback · dock · particles · empty-state ===== */
+/* 02 case-study reading progress */
+.caseprog{height:2px;background:var(--line);position:sticky;top:0;z-index:3}
+.caseprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4FC3FF,#8F6BFF);transition:width .08s linear}
+/* 03 skeleton shimmer */
+.sk{position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:16px}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);animation:shimmer 1.25s infinite}
+:root[data-theme=light] .sk::after{background:linear-gradient(90deg,transparent,rgba(0,0,0,.05),transparent)}
+@keyframes shimmer{100%{transform:translateX(100%)}}
+.pgrid.skel{pointer-events:none}
+.sk-card{height:230px}
+.pgrid-skel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+@media (max-width:1000px){.pgrid-skel{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.pgrid-skel{grid-template-columns:1fr}}
+/* 04 input feedback */
+.fld{position:relative}
+.fld input,.fld textarea{transition:border-color .18s ease,box-shadow .25s ease,background .18s ease}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink2);box-shadow:0 0 0 3px color-mix(in srgb,#4FC3FF 22%,transparent)}
+.fld.ok input,.fld.ok textarea{border-color:color-mix(in srgb,#39d98a 60%,var(--line))}
+.fld.bad input,.fld.bad textarea{border-color:#ff6b54}
+.fld .tick{position:absolute;right:12px;top:38px;width:18px;height:18px;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s cubic-bezier(.2,1.4,.4,1);color:#39d98a;pointer-events:none}
+.fld.ok .tick{opacity:1;transform:scale(1)}
+.fld.bad{animation:shake .32s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+.send.sending{opacity:.7;pointer-events:none}
+/* 08 floating dock */
+#dock{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120%);z-index:360;display:flex;gap:6px;padding:7px;border-radius:16px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--line2);box-shadow:0 10px 40px rgba(0,0,0,.28);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.2,1),opacity .4s}
+#dock.on{transform:translate(-50%,0);opacity:1}
+#dock button{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;border:0;background:transparent;color:var(--ink2);cursor:pointer;transition:background .16s,color .16s,transform .16s}
+#dock button:hover{background:var(--bg2);color:var(--ink);transform:translateY(-2px)}
+#dock svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#dock .sep{width:1px;background:var(--line);margin:4px 2px}
+@media (max-width:640px){#dock{bottom:14px}}
+/* 09 particle canvas */
+#pfx{position:fixed;inset:0;z-index:3500;pointer-events:none;display:block}
+/* 11 empty-state */
+.psearch-wrap{position:relative;display:flex;align-items:center;margin-top:14px;max-width:420px}
+.psearch-wrap .psi{position:absolute;left:12px;width:16px;height:16px;color:var(--muted);pointer-events:none}
+#psearch{width:100%;padding:10px 34px 10px 36px;border:1px solid var(--line2);border-radius:11px;background:var(--bg2);color:var(--ink);font:500 14px/1 var(--b);transition:border-color .18s,box-shadow .25s}
+#psearch:focus{outline:none;border-color:var(--ink2);box-shadow:0 0 0 3px color-mix(in srgb,#4FC3FF 20%,transparent)}
+#psearch::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+#psearchClear{position:absolute;right:8px;width:22px;height:22px;border:0;border-radius:50%;background:var(--line2);color:var(--ink);cursor:pointer;line-height:1}
+.pempty{text-align:center;padding:60px 20px;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pempty.show{opacity:1;transform:none}
+.pempty-ic svg{width:40px;height:40px;color:var(--muted);margin-bottom:14px;animation:emptyfloat 3s ease-in-out infinite}
+@keyframes emptyfloat{50%{transform:translateY(-6px)}}
+.pempty-t{font:800 22px/1.1 var(--d);font-stretch:82%;margin:0 0 6px}
+.pempty-s{color:var(--muted);margin:0 0 18px}
+@media (prefers-reduced-motion:reduce){.sk::after,.pempty-ic svg{animation:none}.caseprog i{transition:none}}
 /* ===== v9: WebGL 3D background · symbiote theme morph · apple smoothness ===== */
 #bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none;display:block;opacity:0;transition:opacity 1.4s ease}
 body.ready #bg3d{opacity:1}
@@ -539,8 +588,10 @@ html.symb-swap,html.symb-swap *{transition:none!important}
         <button class="f" type="button" data-f="mlops" aria-pressed="false">MLOps &amp; cloud</button>
         <button class="f" type="button" data-f="fin" aria-pressed="false">Finance data</button>
       </div>
+      <div class="psearch-wrap rv"><svg class="psi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="psearch" type="search" placeholder="Search projects — e.g. langgraph, forecasting, fraud" aria-label="Search projects"><button type="button" id="psearchClear" aria-label="Clear search" hidden>×</button></div>
     </div>
     <div class="pgrid" id="pgrid"></div>
+    <div class="pempty" id="pempty" hidden><div class="pempty-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="pempty-t">No projects match that.</p><p class="pempty-s" id="pemptyS"></p><button type="button" class="btn ghost" id="pemptyReset">Clear filters</button></div>
   </div>
 </section>
 
@@ -659,6 +710,7 @@ html.symb-swap,html.symb-swap *{transition:none!important}
 
 <dialog id="caseDlg" aria-labelledby="caseTitle">
   <div class="dlg-head"><div><span class="dlg-tag" id="caseTag"></span><h3 id="caseTitle">Case study</h3></div><button class="x" id="closeDlg" aria-label="Close case study">×</button></div>
+  <div class="caseprog" aria-hidden="true"><i id="caseProgBar"></i></div>
   <div class="dlg-body" id="caseBody" data-lenis-prevent></div>
   <div class="dlg-foot"><button type="button" class="dnav" id="casePrev">← Previous</button><span id="caseCount"></span><button type="button" class="dnav" id="caseNext">Next →</button></div>
 </dialog>
@@ -1175,10 +1227,22 @@ function openCase(key,opener){
       <div class="vis"><span class="k">// ${String(i+1).padStart(2,"0")} · ${esc(p.cat)}</span><span class="big">${esc(p.big||BIG[i]||"")}</span><span class="mini">${bars}</span></div>
       <div class="bd"><span class="cat">${esc(p.met)}</span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><div class="go"><span>Case study</span><span aria-hidden="true">→</span></div></div></article>`; }).join("");
   g.querySelectorAll(".pj").forEach(el=>{ io.observe(el); el.addEventListener("mouseenter",()=>{ scramble(el.querySelector(".big")); el.querySelectorAll(".mini i").forEach(b=>b.style.height=(25+Math.random()*75)+"%"); }); el.addEventListener("focus",()=>scramble(el.querySelector(".big"))); el.onclick=()=>openCase(el.dataset.case,el); el.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openCase(el.dataset.case,el); } }; });
+  const pempty=document.getElementById("pempty"), pemptyS=document.getElementById("pemptyS");
+  const search=document.getElementById("psearch"), clearBtn=document.getElementById("psearchClear");
   const bs=[...document.querySelectorAll("#pfilters .f")];
-  bs.forEach(b=>b.onclick=()=>{ bs.forEach(x=>x.setAttribute("aria-pressed",x===b)); const f=b.dataset.f;
-    g.querySelectorAll(".pj").forEach(c=>{ const on=f==="all"||c.dataset.tags.split(" ").includes(f); c.hidden=!on;
-      if(on&&!reduce&&c.animate) c.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"}); }); });
+  let curF="all", curQ="";
+  const apply=()=>{ let n=0;
+    g.querySelectorAll(".pj").forEach(c=>{
+      const tagOn=curF==="all"||c.dataset.tags.split(" ").includes(curF);
+      const txt=(c.textContent+" "+(c.dataset.tags||"")).toLowerCase();
+      const on=tagOn&&(!curQ||txt.includes(curQ)); c.hidden=!on;
+      if(on){ n++; if(!reduce&&c.animate) c.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.8,.2,1)"}); } });
+    if(n===0){ pemptyS.textContent=curQ?`Nothing for “${curQ}”${curF!=="all"?" in this filter":""}.`:"No projects in this filter."; pempty.hidden=false; requestAnimationFrame(()=>pempty.classList.add("show")); }
+    else { pempty.classList.remove("show"); pempty.hidden=true; } };
+  bs.forEach(b=>b.onclick=()=>{ bs.forEach(x=>x.setAttribute("aria-pressed",x===b)); curF=b.dataset.f; apply(); });
+  if(search){ let t; search.addEventListener("input",()=>{ clearBtn.hidden=!search.value; clearTimeout(t); t=setTimeout(()=>{ curQ=search.value.trim().toLowerCase(); apply(); },120); }); }
+  if(clearBtn) clearBtn.onclick=()=>{ search.value=""; curQ=""; clearBtn.hidden=true; apply(); search.focus(); };
+  const er=document.getElementById("pemptyReset"); if(er) er.onclick=()=>{ curF="all"; curQ=""; if(search){search.value="";clearBtn.hidden=true;} bs.forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all")); apply(); };
 })();
 
 /* ---------- repos ---------- */
@@ -1383,6 +1447,113 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
 <script>
+/* ===================== v10 interaction layer ===================== */
+(function(){
+  "use strict";
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $=function(s){return document.querySelector(s);};
+
+  /* 01 — theme: ⌘/Ctrl+J shortcut + system-pref on first visit */
+  (function(){
+    var tb=document.getElementById("themeBtn");
+    addEventListener("keydown",function(e){ if((e.metaKey||e.ctrlKey)&&(e.key==="j"||e.key==="J")){ e.preventDefault(); tb&&tb.click(); } });
+    try{ if(!localStorage.getItem("chrish-theme") && matchMedia("(prefers-color-scheme: light)").matches){ document.documentElement.dataset.theme="light"; if(tb){tb.textContent="☾";tb.setAttribute("aria-label","Switch to dark mode");} } }catch(e){}
+  })();
+
+  /* 02 — case-study reading progress */
+  (function(){
+    var body=document.getElementById("caseBody"), bar=document.getElementById("caseProgBar");
+    if(!body||!bar) return;
+    var upd=function(){ var max=body.scrollHeight-body.clientHeight; bar.style.width=(max>4?Math.min(100,body.scrollTop/max*100):0)+"%"; };
+    body.addEventListener("scroll",upd,{passive:true});
+    var dlg=document.getElementById("caseDlg");
+    if(dlg){ new MutationObserver(function(){ if(dlg.open){ body.scrollTop=0; bar.style.width="0%"; } }).observe(dlg,{attributes:true,attributeFilter:["open"]}); }
+  })();
+
+  /* 03 — skeleton transition on the project grid (overlay that fades as content settles) */
+  (function(){
+    var grid=document.getElementById("pgrid"); if(!grid||reduce) return;
+    grid.style.position="relative";
+    var ov=document.createElement("div"); ov.className="pgrid-skel"; ov.setAttribute("aria-hidden","true");
+    ov.style.cssText="position:absolute;inset:0;z-index:2;margin:0;transition:opacity .55s ease";
+    var n=window.innerWidth<=640?3:window.innerWidth<=1000?4:8, h="";
+    for(var i=0;i<n;i++) h+='<div class="sk sk-card"></div>';
+    ov.innerHTML=h; grid.appendChild(ov);
+    var done=false, fade=function(){ if(done)return; done=true; setTimeout(function(){ ov.style.opacity="0"; setTimeout(function(){ ov.remove(); },600); }, 260); };
+    var t=setInterval(function(){ if(document.body.classList.contains("ready")){ clearInterval(t); fade(); } },120);
+    setTimeout(function(){ clearInterval(t); fade(); }, 4000); // safety
+  })();
+
+  /* 04 — contact input feedback (focus / live validity / tick / shake) */
+  (function(){
+    var checks={ fn:function(v){return v.trim().length>=2;}, em:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());}, ms:function(v){return v.trim().length>=4;} };
+    Object.keys(checks).forEach(function(id){
+      var inp=document.getElementById(id); if(!inp) return; var fld=inp.closest(".fld"); if(!fld) return;
+      var tick=document.createElementNS("http://www.w3.org/2000/svg","svg"); tick.setAttribute("class","tick"); tick.setAttribute("viewBox","0 0 24 24"); tick.innerHTML='<path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'; fld.appendChild(tick);
+      var touched=false;
+      var run=function(){ var ok=checks[id](inp.value); fld.classList.toggle("ok",ok); fld.classList.toggle("bad",touched&&!ok&&inp.value.length>0); };
+      inp.addEventListener("input",run);
+      inp.addEventListener("blur",function(){ touched=true; if(!checks[id](inp.value)&&inp.value.length>0){ fld.classList.add("bad"); } run(); });
+    });
+  })();
+
+  /* 05 — elastic overscroll (gentle rubber-band at the ends) */
+  (function(){
+    if(reduce) return;
+    var off=0, raf=0, releasing=false;
+    var atTop=function(){return scrollY<=0;}, atBottom=function(){return Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight;};
+    var render=function(){ document.body.style.transform=off?("translateY("+off+"px)"):""; };
+    var spring=function(){ releasing=true; off*=0.82; if(Math.abs(off)<0.4){off=0;releasing=false;render();return;} render(); raf=requestAnimationFrame(spring); };
+    addEventListener("wheel",function(e){
+      var pull=(atTop()&&e.deltaY<0)||(atBottom()&&e.deltaY>0);
+      if(!pull) return;
+      cancelAnimationFrame(raf); releasing=false;
+      off+= -e.deltaY*0.08; off=Math.max(-7,Math.min(7,off)); render();
+      clearTimeout(render._t); render._t=setTimeout(function(){ if(!releasing) spring(); },90);
+    },{passive:true});
+  })();
+
+  /* 08 — floating dock */
+  (function(){
+    var dock=document.createElement("div"); dock.id="dock"; dock.setAttribute("role","toolbar"); dock.setAttribute("aria-label","Quick actions");
+    var ic={ top:'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>', theme:'<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>', mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>', work:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>' };
+    dock.innerHTML='<button data-act="top" title="Back to top" aria-label="Back to top">'+ic.top+'</button>'
+      +'<button data-act="work" title="Projects" aria-label="Jump to projects">'+ic.work+'</button>'
+      +'<button data-act="mail" title="Contact" aria-label="Jump to contact">'+ic.mail+'</button>'
+      +'<span class="sep"></span>'
+      +'<button data-act="theme" title="Toggle theme (⌘J)" aria-label="Toggle theme">'+ic.theme+'</button>';
+    document.body.appendChild(dock);
+    var go=function(sel){ var el=$(sel); if(el){ if(window.__lenis&&window.__lenis.scrollTo) window.__lenis.scrollTo(el,{offset:-10}); else el.scrollIntoView({behavior:reduce?"auto":"smooth"}); } };
+    dock.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b)return; var a=b.dataset.act;
+      if(a==="top"){ window.__lenis&&window.__lenis.scrollTo?window.__lenis.scrollTo(0):scrollTo({top:0,behavior:reduce?"auto":"smooth"}); }
+      else if(a==="work") go("#projects"); else if(a==="mail") go("#contact");
+      else if(a==="theme"){ var tb=document.getElementById("themeBtn"); tb&&tb.click(); } });
+    var toggle=function(){ dock.classList.toggle("on",scrollY>620); }; addEventListener("scroll",toggle,{passive:true}); toggle();
+  })();
+
+  /* 09 — particle feedback (theme toggle + contact success) */
+  var burst=(function(){
+    var cv=document.createElement("canvas"); cv.id="pfx"; cv.setAttribute("aria-hidden","true"); document.body.appendChild(cv);
+    var x=cv.getContext("2d"), DPR=Math.min(2,devicePixelRatio||1), ps=[], raf=0;
+    var size=function(){ cv.width=innerWidth*DPR; cv.height=innerHeight*DPR; x.setTransform(DPR,0,0,DPR,0,0); }; size(); addEventListener("resize",size,{passive:true});
+    var cols=["#4FC3FF","#8F6BFF","#FF6B54","#39d98a"];
+    var tick=function(){ x.clearRect(0,0,innerWidth,innerHeight); var alive=false;
+      for(var i=0;i<ps.length;i++){ var p=ps[i]; if(p.life<=0) continue; alive=true;
+        p.vy+=0.12; p.x+=p.vx; p.y+=p.vy; p.vx*=0.98; p.life-=0.016;
+        x.globalAlpha=Math.max(0,p.life); x.fillStyle=p.c; x.beginPath(); x.arc(p.x,p.y,p.r,0,6.2832); x.fill(); }
+      x.globalAlpha=1; if(alive) raf=requestAnimationFrame(tick); else cancelAnimationFrame(raf); };
+    return function(cx,cy,count){ if(reduce) return; count=count||34;
+      for(var i=0;i<count;i++){ var a=Math.random()*6.2832, sp=2+Math.random()*7; ps.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2,r:1.5+Math.random()*3,life:0.7+Math.random()*0.5,c:cols[i%cols.length]}); }
+      cancelAnimationFrame(raf); raf=requestAnimationFrame(tick); };
+  })();
+  (function(){
+    var tb=document.getElementById("themeBtn");
+    if(tb) tb.addEventListener("click",function(){ var b=tb.getBoundingClientRect(); burst(b.left+b.width/2,b.top+b.height/2,30); });
+    var done=document.getElementById("done");
+    if(done) new MutationObserver(function(){ if(!done.hidden && /sent/i.test(done.textContent||"")){ burst(innerWidth/2,innerHeight*0.42,60); } }).observe(done,{attributes:true,attributeFilter:["hidden"],childList:true});
+  })();
+})();
+
 /* ===================== v9 engine ===================== */
 (function(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1456,7 +1627,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
   function initSmooth(){
     if(reduce) return;
     if(window.Lenis){
-      const lenis=new Lenis({duration:1.5,easing:t=>t===1?1:1-Math.pow(2,-10*t),smoothWheel:true,wheelMultiplier:1,touchMultiplier:1.6});
+      const lenis=new Lenis({duration:1.5,easing:t=>t===1?1:1-Math.pow(2,-10*t),smoothWheel:true,wheelMultiplier:1,touchMultiplier:1.6}); window.__lenis=lenis;
       function raf(t){lenis.raf(t);requestAnimationFrame(raf);} requestAnimationFrame(raf);
       document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const id=a.getAttribute("href");if(id.length>1){const el=document.querySelector(id);if(el){e.preventDefault();lenis.scrollTo(el,{offset:-10});}}}));
     }
