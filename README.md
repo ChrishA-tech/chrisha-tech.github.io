@@ -1,4 +1,4 @@
-# chrisha-tech.github.io
+# Chrish_Portfolio
 
 Portfolio of Chrish Pep Felix A: forecasting models, LLM agents and guardrails for financial data.
 
