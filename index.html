@@ -186,8 +186,8 @@ section{position:relative}
 .xi h3{font:800 clamp(22px,2.4vw,30px)/1.1 var(--d);font-stretch:85%}
 .xi .org{font-size:14px;color:var(--muted);margin:6px 0 12px}
 .xi ul{padding-left:18px;color:var(--ink2);font-size:15px}.xi li+li{margin-top:6px}
-.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;margin-top:40px;background:var(--line);border:1px solid var(--line)}
-.cert{background:var(--bg);padding:22px}.cert b{display:block;font-weight:700}.cert span{font-size:13px;color:var(--muted)}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:40px;overflow:hidden;padding:1px 0 0 1px}
+.cert{background:var(--bg);padding:22px;outline:1px solid var(--line)}.cert b{display:block;font-weight:700}.cert span{font-size:13px;color:var(--muted)}
 
 /* ---------- contact ---------- */
 .cgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}
@@ -431,7 +431,7 @@ html{scroll-behavior:smooth}
 .certs .cert a{color:var(--ink2);border-bottom:1px solid currentColor;white-space:nowrap;text-decoration:none}
 .certs .cert a:hover{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{transition:none}.rv:not(.in){transform:none}}
-/* ===== v10: interaction layer — progress · skeletons · input feedback · dock · particles · empty-state ===== */
+/* ===== v10: interaction layer - progress · skeletons · input feedback · dock · particles · empty-state ===== */
 /* 02 case-study reading progress */
 .caseprog{height:2px;background:var(--line);position:sticky;top:0;z-index:3}
 .caseprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4FC3FF,#8F6BFF);transition:width .08s linear}
@@ -464,6 +464,8 @@ html{scroll-behavior:smooth}
 #dock svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #dock .sep{width:1px;background:var(--line);margin:4px 2px}
 @media (max-width:640px){#dock{bottom:14px}}
+@media (max-width:460px){#dock{left:14px;transform:translate(0,120%);gap:4px;padding:6px}#dock.on{transform:none}}
+:root[data-theme="light"] #chLegend i[style*="#f2f2ee"]{background:#151515!important}
 /* 09 particle canvas */
 #pfx{position:fixed;inset:0;z-index:3500;pointer-events:none;display:block}
 /* 11 empty-state */
@@ -588,7 +590,7 @@ html.symb-swap,html.symb-swap *{transition:none!important}
         <button class="f" type="button" data-f="mlops" aria-pressed="false">MLOps &amp; cloud</button>
         <button class="f" type="button" data-f="fin" aria-pressed="false">Finance data</button>
       </div>
-      <div class="psearch-wrap rv"><svg class="psi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="psearch" type="search" placeholder="Search projects — e.g. langgraph, forecasting, fraud" aria-label="Search projects"><button type="button" id="psearchClear" aria-label="Clear search" hidden>×</button></div>
+      <div class="psearch-wrap rv"><svg class="psi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="psearch" type="search" placeholder="Search projects, e.g. RAG, fraud" aria-label="Search projects"><button type="button" id="psearchClear" aria-label="Clear search" hidden>×</button></div>
     </div>
     <div class="pgrid" id="pgrid"></div>
     <div class="pempty" id="pempty" hidden><div class="pempty-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="pempty-t">No projects match that.</p><p class="pempty-s" id="pemptyS"></p><button type="button" class="btn ghost" id="pemptyReset">Clear filters</button></div>
@@ -632,15 +634,15 @@ html.symb-swap,html.symb-swap *{transition:none!important}
   <div class="wrap">
     <h2 class="h2 rv">Experience</h2>
     <div class="xp">
-      <div class="xi rv"><div class="when">Sep 2025 – Dec 2025</div><div><h3>AI / ML Engineer</h3><div class="org">Filed, a tax-tech startup · Bangalore (remote)</div><ul>
+      <div class="xi rv"><div class="when">Oct 2025 - Jan 2026</div><div><h3>Member of Technical Staff</h3><div class="org">Filed, a tax-tech startup · Bangalore</div><ul>
         <li>Reached extraction F1 0.94 (95% precision, 93% recall) on US tax documents (W-2, 1099, Schedule C) with schema-constrained LLM output and a PyTorch token classifier, across 200+ files a day.</li>
         <li>Fine-tuned LayoutLMv3 and RoBERTa and served quantised Llama 3 locally, keeping client data in-house.</li>
         <li>Reached Recall@5 94.2% (MRR 0.89) with semantic chunking and a tuned pgvector HNSW index; raised ingestion throughput by 65%.</li></ul></div></div>
-      <div class="xi rv"><div class="when">Dec 2021 – Feb 2024</div><div><h3>AI Engineer</h3><div class="org">DHL Global Forwarding · Chennai</div><ul>
+      <div class="xi rv"><div class="when">Dec 2021 - Feb 2024</div><div><h3>RPA Developer</h3><div class="org">DHL Global Forwarding · Chennai</div><ul>
         <li>Saved 250+ hours of manual work a month and cut data-entry errors by 99% by automating logistics workflows across SAP, CargoWise and web portals.</li>
         <li>Cut critical downtime by 80% (99.4% uptime) through root cause analysis; mentored 4 developers and raised delivery velocity by 20%.</li>
         <li>Delivered 45%+ cost savings across 10 client projects with variance-detection and audit pipelines in Python and SQL.</li></ul></div></div>
-      <div class="xi rv"><div class="when">Jan 2026 – Jan 2027<br>Graduating May 2027</div><div><h3>MSc Data Science &amp; AI</h3><div class="org">University of Liverpool · dissertation submitted</div><ul>
+      <div class="xi rv"><div class="when">Jan 2026 - Jan 2027<br>Graduating May 2027</div><div><h3>MSc Data Science &amp; AI</h3><div class="org">University of Liverpool · dissertation submitted</div><ul>
         <li>Maths and statistics for AI, databases, applied AI, programming and research methods.</li>
         <li>Dissertation: FinMine, extracting financial statements from SEC EDGAR filings (F1 0.885 on 11 held-out 10-Ks) into a Neo4j knowledge graph with GraphRAG.</li></ul></div></div>
       <div class="xi rv"><div class="when">Graduated Sep 2020</div><div><h3>BE Electronics &amp; Communication</h3><div class="org">St. Joseph's College of Engineering, Chennai · First Class</div></div></div>
@@ -648,10 +650,10 @@ html.symb-swap,html.symb-swap *{transition:none!important}
     <div class="certs rv">
       <div class="cert"><b>UiPath Solution Architect</b><span>Professional certification</span></div>
       <div class="cert"><b>UiPath Advanced Developer</b><span>Also RPA Developer Foundation and Orchestrator</span></div>
-      <div class="cert"><b>ISRO · IIRS</b><span>AI/ML for Geodata Analysis — online course, Indian Institute of Remote Sensing (ISRO, Dept of Space). <a href="certs/isro-iirs-aiml-geodata.pdf" target="_blank" rel="noopener">View certificate ↗</a></span></div>
+      <div class="cert"><b>ISRO · IIRS</b><span>AI/ML for Geodata Analysis - online course, Indian Institute of Remote Sensing (ISRO, Dept of Space). <a href="certs/isro-iirs-aiml-geodata.pdf" target="_blank" rel="noopener">View certificate ↗</a></span></div>
       <div class="cert"><b>Bending Spoons First Venture</b><span>Applied with an analysis of BSP's SEC filings, 2026</span></div>
-      <div class="cert"><b>Goldman Sachs — Risk</b><span>Risk management &amp; assessment, quantitative analysis, financial literacy, decision-making and critical thinking. <a href="certs/goldman-sachs-risk.pdf" target="_blank" rel="noopener">View certificate ↗</a></span></div>
-      <div class="cert"><b>Blackbird — Software Engineering</b><span>GitHub collaboration, code verification and product–market fit; system design, AWS &amp; cloud computing, JavaScript &amp; frontend, test automation, A/B testing, product analytics, Agile and version control. <a href="certs/blackbird-software-engineering.pdf" target="_blank" rel="noopener">View certificate ↗</a></span></div>
+      <div class="cert"><b>Goldman Sachs - Risk</b><span>Risk management &amp; assessment, quantitative analysis, financial literacy, decision-making and critical thinking. <a href="certs/goldman-sachs-risk.pdf" target="_blank" rel="noopener">View certificate ↗</a></span></div>
+      <div class="cert"><b>Blackbird - Software Engineering</b><span>GitHub collaboration, code verification and product-market fit; system design, AWS &amp; cloud computing, JavaScript &amp; frontend, test automation, A/B testing, product analytics, Agile and version control. <a href="certs/blackbird-software-engineering.pdf" target="_blank" rel="noopener">View certificate ↗</a></span></div>
       <div class="cert"><b>Languages</b><span>English (fluent), Tamil (native)</span></div>
     </div>
   </div>
@@ -736,25 +738,25 @@ const PROJECTS=[
   {"cat": "River Health", "title": "AquaSentinel UK", "met": "Spill probability replay", "desc": "Explore how rainfall and sensor gaps affect forecasts of sewage spill events.", "repo": "aquasentinel-uk", "cs": "aquasentinel-uk", "big": "Rivers"},
   {"cat": "Crop Monitoring", "title": "HarvestShield UK", "met": "Crop yield replay", "desc": "Compare weather-only and canopy-adjusted crop yield estimates across growing regions.", "repo": "harvestshield-uk", "cs": "harvestshield-uk", "big": "Crops"},
   {"cat": "Hospital Operations", "title": "AE-Watch UK", "met": "Winter pressure replay", "desc": "Explore how cold spells and degraded feeds affect estimates of winter hospital pressure.", "repo": "ae-watch-uk", "cs": "ae-watch-uk", "big": "Winter"},
-  {cat:"Forecasting & Decisions",title:"Retail Demand Copilot",met:"£2,499/week lower cost · 95% CI £1.9k–£3.2k",desc:"Quantile LightGBM forecasts for 100 products from 1.07M real order lines, turned into cost-optimal orders (newsvendor). Served as FastAPI tools to a qwen2.5:7b agent that answered 75% correctly with no wrong numbers.",stack:["LightGBM","Fixed effects","FastAPI","Ollama","Docker","CI"],repo:"retail-demand-copilot",cs:"retail"},
+  {cat:"Forecasting & Decisions",title:"Retail Demand Copilot",met:"£2,499/week lower cost · 95% CI £1.9k-£3.2k",desc:"Quantile LightGBM forecasts for 100 products from 1.07M real order lines, turned into cost-optimal orders (newsvendor). Served as FastAPI tools to a qwen2.5:7b agent that answered 75% correctly with no wrong numbers.",stack:["LightGBM","Fixed effects","FastAPI","Ollama","Docker","CI"],repo:"retail-demand-copilot",cs:"retail"},
   {cat:"Causal Inference",title:"Email Uplift Targeting",met:"+7.7 pp visits · 64,000-customer RCT",desc:"A real randomised email test: balance checks, Holm-corrected effects, S/T/X-learner uplift models with Qini, and inverse-propensity policy value. No targeting rule beat emailing everyone, and it says so.",stack:["Uplift modelling","Qini","IPW","LightGBM","FastAPI"],repo:"email-uplift-targeting",cs:"uplift"},
   {cat:"Customer Analytics",title:"Customer Retention & CLV",met:"43.5% of churn revenue reached · 500 contacts",desc:"Out-of-time churn model (ROC-AUC 0.804), BG/NBD lifetime value, Kaplan-Meier and Cox, and a retention-test plan. Ranking by risk alone reached 0% of lost revenue; ranking by value at risk reached 43.5%.",stack:["Logistic regression","BG/NBD","Survival","Power analysis","FastAPI"],repo:"customer-retention-clv",cs:"retention"},
   {cat:"NLP & Grounded Q&A",title:"Review Insights",met:"0 unsupported answers with checks · 6 without",desc:"Aspect odds ratios across 22,621 real reviews, a label-free retrieval benchmark (BM25 beat hybrid), and an LLM analyst whose citations and numbers are checked against what it retrieved.",stack:["BM25","Odds ratios","TF-IDF","Ollama","FastAPI"],repo:"review-insights-rag",cs:"reviews"},
   {cat:"Multi-agent RAG",title:"Filings Analyst Agent",met:"97.9% accuracy · 95 questions",desc:"Researcher and verifier agents answer questions on SEC 10-Ks with a citation for every claim, over BM25 + ChromaDB retrieval fused with RRF. Re-run in full on Databricks with Llama 3.3 70B.",stack:["LangGraph","ChromaDB","FastAPI","MCP","Databricks","MLflow"],repo:"filings-analyst-agent",cs:"filings"},
   {cat:"Fraud & MLOps",title:"Fraud Lakehouse",met:"PR-AUC 0.994 · held-out period",desc:"6.36M transactions through Lakeflow bronze, silver and gold Delta tables with a data contract and PII masking, to an XGBoost + SHAP model in MLflow and an A/B decision.",stack:["PySpark","Delta Lake","Unity Catalog","XGBoost","SHAP","MLflow"],repo:"fraud-lakehouse",cs:"fraud"},
-  {cat:"NLP",title:"Patient Feedback Analyser",met:"macro-F1 0.868 · 95% CI 0.861–0.874",desc:"215,063 drug reviews after removing 26,819 leaked duplicates. Logistic regression beat a TensorFlow CNN and held 0.841 on 20 unseen conditions.",stack:["scikit-learn","TensorFlow","spaCy","BERTopic"],repo:"patient-feedback-analyser",cs:"pfa"},
+  {cat:"NLP",title:"Patient Feedback Analyser",met:"macro-F1 0.868 · 95% CI 0.861-0.874",desc:"215,063 drug reviews after removing 26,819 leaked duplicates. Logistic regression beat a TensorFlow CNN and held 0.841 on 20 unseen conditions.",stack:["scikit-learn","TensorFlow","spaCy","BERTopic"],repo:"patient-feedback-analyser",cs:"pfa"},
   {cat:"Agents & Forecasting",title:"Macro Forecast Agent",met:"ARX 0.87× naive RMSE · 12 months",desc:"A guarded LangGraph agent answers Brent crude and UK CPI questions by calling forecasting tools; every number in an answer must come from a tool.",stack:["LangGraph","Time series","Guardrails"],repo:"macro-forecast-agent",cs:"macro"},
   {cat:"MSc Dissertation",title:"FinMine",met:"F1 0.885 · 11 held-out 10-Ks",desc:"Structures balance sheets and income statements from XBRL, HTML and PDF filings (precision 0.962, recall 0.820) into a Neo4j knowledge graph with GraphRAG and a Streamlit dashboard.",stack:["XBRL","pdfplumber","Neo4j","GraphRAG","Streamlit"],note:"University of Liverpool",cs:"finmine"},
   {cat:"Retrieval",title:"RAG Pro",met:"Recall@5 0.94 · MRR 0.92",desc:"Heading-aware chunking, hybrid retrieval with RRF, reranking, cited answers and a grounding check with abstention. The ablation found plain BM25 matched hybrid on this corpus.",stack:["Python","FastAPI","Docker","CI"],repo:"rag-pro",cs:"rag"},
   {cat:"Finance Analysis",title:"Bending Spoons Analysis",met:"Q2 2026 revenue +126.3% · ~3% organic",desc:"Every quarterly results release pulled from SEC EDGAR and extracted into one table with a source link per figure, answering five questions on growth, margins, cash, debt and guidance.",stack:["Python","pandas","SEC EDGAR","Excel"],repo:"bending-spoons-financial-analysis",cs:"bending"},
   {cat:"MLOps on Azure",title:"Fraud Detection on Azure ML",met:"PR-AUC 0.993 · p95 121 ms",desc:"Two-step Azure ML pipeline job (data-quality checks and 24-hour account features, then XGBoost) over 6.36M transactions, tracked in MLflow, registered and served from a managed online endpoint.",stack:["Azure ML","MLflow","XGBoost","Pipelines","Model Registry"],repo:"fraud-azureml",cs:"azure"},
-  {cat:"MLOps",title:"MLOps Platform",met:"ROC-AUC 0.835 · registry · drift · Kubernetes",desc:"End-to-end MLOps on real churn data: pandera validation, Optuna HPO, MLflow tracking and model registry, FastAPI/Kubernetes serving, PSI/KS drift monitoring, Prefect orchestration, Terraform and CI.",stack:["MLflow","Optuna","Kubernetes","FastAPI","Prefect","Terraform"],repo:"mlops-platform",cs:"mlops"},
-  {cat:"Deep Learning",title:"Deep Learning Suite",met:"4 tasks · one Lightning harness · LoRA 7.3% params",desc:"A modality-agnostic PyTorch Lightning framework: one shared harness across vision (CNN 98.1%), time-series (LSTM), text (Transformer 95.5%) and recommendation, with LoRA from scratch and ONNX on every task.",stack:["PyTorch","Lightning","LoRA","Transformers","ONNX","CI"],repo:"deep-learning-suite",cs:"dlsuite"},
+  {cat:"MLOps",big:"0.835",title:"MLOps Platform",met:"ROC-AUC 0.835 · registry · drift · Kubernetes",desc:"End-to-end MLOps on real churn data: pandera validation, Optuna HPO, MLflow tracking and model registry, FastAPI/Kubernetes serving, PSI/KS drift monitoring, Prefect orchestration, Terraform and CI.",stack:["MLflow","Optuna","Kubernetes","FastAPI","Prefect","Terraform"],repo:"mlops-platform",cs:"mlops"},
+  {cat:"Deep Learning",big:"98.1%",title:"Deep Learning Suite",met:"4 tasks · one Lightning harness · LoRA 7.3% params",desc:"A modality-agnostic PyTorch Lightning framework: one shared harness across vision (CNN 98.1%), time-series (LSTM), text (Transformer 95.5%) and recommendation, with LoRA from scratch and ONNX on every task.",stack:["PyTorch","Lightning","LoRA","Transformers","ONNX","CI"],repo:"deep-learning-suite",cs:"dlsuite"},
   {cat:"Growth Experimentation",title:"Growth Experimentation Platform",met:"+5.9 pp activation · 9× faster decisions",desc:"End-to-end growth stack on 70,645 product events: Pub/Sub-style streaming into a dbt warehouse (BigQuery dialect), funnel and cohort marts, and an experimentation engine with power/MDE, CUPED and sequential testing.",stack:["dbt","BigQuery","Pub/Sub","CUPED","mSPRT","Streamlit"],repo:"growth-experimentation-platform",cs:"growth"},
   {cat:"Sports Forecasting",title:"Premier League Match Forecasting",met:"RPS 0.1996 · 1,140 held-out matches",desc:"Probabilistic 1X2 forecasts over 15 seasons (5,700 matches) with margin-aware Elo, time-decayed Dixon-Coles, a LightGBM stack and a 3-model ensemble on leak-free walk-forward splits, plus a mid-season Monte Carlo title race.",stack:["Elo","Dixon-Coles","LightGBM","Monte Carlo","RPS"],repo:"football-forecasting",cs:"football"},
   {cat:"Credit Risk (R)",title:"Credit-Risk Modelling in R",met:"GAM AUC 0.766 · 24% lower expected loss",desc:"German Credit (1,000 loans) in R: logistic, L1-regularised glmnet and a GAM compared on a held-out split, then a cost-sensitive 5:1 decision threshold that cuts expected loss from 231 to 175.",stack:["R","glmnet","mgcv GAM","pROC","R Markdown"],repo:"r-credit-risk",cs:"creditr"},
   {cat:"Data Engineering",title:"Live Earthquake Pipeline",met:"Event-driven · Cloud Run → Pub/Sub → BigQuery",desc:"An always-on GCP pipeline: Cloud Scheduler triggers a Cloud Run service every 10 minutes that polls the USGS feed and publishes each event to Pub/Sub; an authenticated push subscription writes to BigQuery with idempotent inserts and a latest-events view. Terraform IaC, Cloud Build CI/CD.",stack:["Cloud Run","Pub/Sub","BigQuery","Terraform","Cloud Build"],repo:"gcp-live-earthquakes",cs:"earthquake"},
-  {cat:"Agentic AI · Healthcare",title:"CareFlow NHS",met:"8 agents · 330 skills · 85% safety gate",desc:"An agentic LLM care-navigator for NHS waiting times: one orchestrator plus 8 specialist agents and a 330-skill catalogue run a patient journey end to end. LangGraph/FastAPI backend with a deterministic rules fallback, an 85% confidence gate that pauses and escalates to a clinician, 5-layer error handling and 19 tests. Synthetic data only — a prototype, not a medical device.",stack:["LangGraph","FastAPI","Pydantic","FHIR R4","pytest"],repo:"careflow-nhs",cs:"careflow"}
+  {cat:"Agentic AI · Healthcare",title:"CareFlow NHS",met:"8 agents · 330 skills · 85% safety gate",desc:"An agentic LLM care-navigator for NHS waiting times: one orchestrator plus 8 specialist agents and a 330-skill catalogue run a patient journey end to end. LangGraph/FastAPI backend with a deterministic rules fallback, an 85% confidence gate that pauses and escalates to a clinician, 5-layer error handling and 19 tests. Synthetic data only - a prototype, not a medical device.",stack:["LangGraph","FastAPI","Pydantic","FHIR R4","pytest"],repo:"careflow-nhs",cs:"careflow"}
 ];
 const CASES={
   earthquake:{title:"Live Earthquake Data Pipeline",tag:"Event-driven data engineering",repo:"gcp-live-earthquakes",
@@ -766,26 +768,26 @@ const CASES={
   careflow:{title:"CareFlow NHS",tag:"Agentic AI · healthcare",repo:"careflow-nhs",
     kpis:[[8,"","specialist agents + orchestrator",0],[330,"","skill catalogue",0],[19,"","tests passing",0]],
     steps:["Patient request","Triage + red-flag scan","85% confidence gate","Scheduling & diagnostics","Safety-checked actions","FHIR R4 write-back"],
-    rows:[["Problem","NHS waits are driven as much by coordination — wrong referrals, empty slots, blocked beds — as by capacity. Can an agentic system run one patient journey end to end, safely?"],["Design","One orchestrator LLM plus 8 specialist agents (Triage, Scheduling, A&E Flow, Capacity, Diagnostics, Discharge, Communications, Safety) and a 330-skill catalogue, as a LangGraph StateGraph with a FastAPI <strong>POST /journey</strong> endpoint."],["Safety gate","Below <strong>85% confidence</strong> on triage or booking the journey pauses and escalates to a clinician — it never books, messages or refers on its own. Enforced in code and tested."],["Resilience","Five layers — prevent, detect, contain, recover, escalate — recover a taken slot, queue an EPR write-back on timeout, and safe-stop on low confidence. 19 tests pass with no API key via a deterministic rules fallback."]],
-    limits:["Synthetic patients only — no live NHS connection and no patient-level data. A prototype, not a medical device and not for clinical use.","Live deployment would need a partner trust, GP Connect / FHIR, a DPIA and DCB0129 / DCB0160 safety cases — scoped in the shadow-mode pilot proposal, not built."]},
+    rows:[["Problem","NHS waits are driven as much by coordination - wrong referrals, empty slots, blocked beds - as by capacity. Can an agentic system run one patient journey end to end, safely?"],["Design","One orchestrator LLM plus 8 specialist agents (Triage, Scheduling, A&E Flow, Capacity, Diagnostics, Discharge, Communications, Safety) and a 330-skill catalogue, as a LangGraph StateGraph with a FastAPI <strong>POST /journey</strong> endpoint."],["Safety gate","Below <strong>85% confidence</strong> on triage or booking the journey pauses and escalates to a clinician - it never books, messages or refers on its own. Enforced in code and tested."],["Resilience","Five layers - prevent, detect, contain, recover, escalate - recover a taken slot, queue an EPR write-back on timeout, and safe-stop on low confidence. 19 tests pass with no API key via a deterministic rules fallback."]],
+    limits:["Synthetic patients only - no live NHS connection and no patient-level data. A prototype, not a medical device and not for clinical use.","Live deployment would need a partner trust, GP Connect / FHIR, a DPIA and DCB0129 / DCB0160 safety cases - scoped in the shadow-mode pilot proposal, not built."]},
   growth:{title:"Growth Experimentation Platform",tag:"Growth & experimentation",repo:"growth-experimentation-platform",
-    kpis:[[5.9,"pp","activation lift (95% CI 4.9–6.9)",1],[9,"×","faster decision vs fixed horizon",0],[70645,"","product events",0]],
+    kpis:[[5.9,"pp","activation lift (95% CI 4.9-6.9)",1],[9,"×","faster decision vs fixed horizon",0],[70645,"","product events",0]],
     steps:["Product-event stream","Pub/Sub-style landing","dbt marts (BigQuery dialect)","Funnel & cohort analytics","Experiment engine","Streamlit growth app"],
-    rows:[["Problem","Own a growth funnel end to end — acquisition, activation, retention, expansion — and run experiments the way a product growth team does."],["Experiment","An onboarding A/B lifted activation from <strong>41.8% to 47.7%</strong> (+5.9 pp, 95% bootstrap CI 4.9–6.9, p &lt; 1e-10), with a minimum detectable effect of 1.39 pp at 80% power."],["Sequential testing","An mSPRT always-valid confidence interval cleared zero at <strong>~4,242 users versus 40,000</strong> for the fixed-horizon test — about 9× faster — and CUPED cut revenue variance 15.3%."],["Warehouse","dbt build passes 7/7 models and tests on a DuckDB dev warehouse; the identical SQL runs on BigQuery with a Pub/Sub → BigQuery stream."]],
-    bars:{t:"Onboarding A/B — activation rate",u:"%",max:50,dp:1,d:[["Control",41.8],["Treatment",47.7]]},
+    rows:[["Problem","Own a growth funnel end to end - acquisition, activation, retention, expansion - and run experiments the way a product growth team does."],["Experiment","An onboarding A/B lifted activation from <strong>41.8% to 47.7%</strong> (+5.9 pp, 95% bootstrap CI 4.9-6.9, p &lt; 1e-10), with a minimum detectable effect of 1.39 pp at 80% power."],["Sequential testing","An mSPRT always-valid confidence interval cleared zero at <strong>~4,242 users versus 40,000</strong> for the fixed-horizon test - about 9× faster - and CUPED cut revenue variance 15.3%."],["Warehouse","dbt build passes 7/7 models and tests on a DuckDB dev warehouse; the identical SQL runs on BigQuery with a Pub/Sub → BigQuery stream."]],
+    bars:{t:"Onboarding A/B - activation rate",u:"%",max:50,dp:1,d:[["Control",41.8],["Treatment",47.7]]},
     limits:["Events are generated with a fixed seed for reproducibility; the pipeline is GCP-ready but the figures are from the local DuckDB run."]},
   football:{title:"Premier League Match Forecasting",tag:"Sports forecasting",repo:"football-forecasting",
     kpis:[[0.1996,"","RPS, best model",4],[1140,"","held-out matches",0],[54.8,"%","accuracy, Elo + logistic",1]],
     steps:["15 seasons, 5,700 matches","Leak-free walk-forward","Elo / Dixon-Coles / LightGBM","3-model ensemble","Paired bootstrap CIs","Mid-season Monte Carlo"],
-    rows:[["Problem","Forecast 1X2 match outcomes probabilistically, scored by Ranked Probability Score, with no leakage and no inflated claims."],["Models","Margin-aware Elo + logistic, time-decayed Dixon-Coles, a LightGBM stack on Elo/Dixon-Coles outputs and rolling form, and a 3-model average, tuned only on 2019–2021."],["Result","A tuned <strong>Elo + logistic</strong> led at RPS 0.1996; every model beat base rates (ensemble −0.0322, 95% CI −0.0398 to −0.0241)."],["Honest negative","Nothing significantly beat the simple Elo — the LightGBM stack and ensemble were statistically indistinguishable from it, and the write-up says so."],["Monte Carlo","Simulating the second half of a season 4,000 times gave final-points MAE 5.4 vs 6.0 for pace extrapolation; the eventual champions sat at 68%, 51% and 82% title probability at the halfway point."]],
+    rows:[["Problem","Forecast 1X2 match outcomes probabilistically, scored by Ranked Probability Score, with no leakage and no inflated claims."],["Models","Margin-aware Elo + logistic, time-decayed Dixon-Coles, a LightGBM stack on Elo/Dixon-Coles outputs and rolling form, and a 3-model average, tuned only on 2019-2021."],["Result","A tuned <strong>Elo + logistic</strong> led at RPS 0.1996; every model beat base rates (ensemble −0.0322, 95% CI −0.0398 to −0.0241)."],["Honest negative","Nothing significantly beat the simple Elo - the LightGBM stack and ensemble were statistically indistinguishable from it, and the write-up says so."],["Monte Carlo","Simulating the second half of a season 4,000 times gave final-points MAE 5.4 vs 6.0 for pace extrapolation; the eventual champions sat at 68%, 51% and 82% title probability at the halfway point."]],
     bars:{t:"Match-outcome accuracy on 1,140 held-out matches",u:"%",max:60,dp:1,d:[["Base rates",45.1],["Dixon-Coles",53.1],["LightGBM stack",54.4],["Ensemble",54.3],["Elo + logistic",54.8]]},
     limits:["The data mirror has no bookmaker odds, so nothing is benchmarked against the market and no profit or ROI is claimed.","The Monte Carlo 80% intervals held 42 of 60 team-season totals (70%), so they are still a little narrow."]},
   creditr:{title:"Credit-Risk Modelling in R",tag:"Credit risk (R)",repo:"r-credit-risk",
     kpis:[[0.766,"","GAM test AUC",3],[24,"%","lower expected loss vs 0.5 cutoff",0],[1000,"","German Credit loans",0]],
     steps:["German Credit, 70/30 split","Logistic baseline","L1 glmnet (10-fold CV)","GAM smooth terms","Held-out AUC","Cost-sensitive threshold"],
-    rows:[["Problem","Model default risk on the German Credit benchmark in R, and — the part that matters in banking — set the decision threshold by cost, not at a naive 0.5."],["Models","Logistic regression, L1-regularised <strong>glmnet</strong> (λ by 10-fold CV) and a <strong>GAM</strong> (mgcv) with smooth terms on duration, amount and age, scored once on a held-out test set."],["Result","The GAM won at <strong>test AUC 0.766</strong> (logistic 0.752, LASSO 0.753) — non-linear risk the linear models miss."],["The decision","With a 5:1 cost matrix (a bad loan costs 5× a declined good one), the cost-optimal cutoff is P(bad) ≥ 0.21, not 0.5, cutting expected loss from <strong>231 to 175 — about 24% lower</strong>."]],
+    rows:[["Problem","Model default risk on the German Credit benchmark in R, and - the part that matters in banking - set the decision threshold by cost, not at a naive 0.5."],["Models","Logistic regression, L1-regularised <strong>glmnet</strong> (λ by 10-fold CV) and a <strong>GAM</strong> (mgcv) with smooth terms on duration, amount and age, scored once on a held-out test set."],["Result","The GAM won at <strong>test AUC 0.766</strong> (logistic 0.752, LASSO 0.753) - non-linear risk the linear models miss."],["The decision","With a 5:1 cost matrix (a bad loan costs 5× a declined good one), the cost-optimal cutoff is P(bad) ≥ 0.21, not 0.5, cutting expected loss from <strong>231 to 175 - about 24% lower</strong>."]],
     bars:{t:"Test AUC by model",u:"",max:0.8,dp:3,d:[["Logistic",0.752],["LASSO (glmnet)",0.753],["GAM (mgcv)",0.766]]},
-    limits:["1,000 rows is the canonical benchmark, so AUC ≈ 0.77 is expected — the value is the method (regularisation, non-linear modelling, held-out evaluation, cost-aware threshold), not a headline number."]},
+    limits:["1,000 rows is the canonical benchmark, so AUC ≈ 0.77 is expected - the value is the method (regularisation, non-linear modelling, held-out evaluation, cost-aware threshold), not a headline number."]},
   handoverwatch:{title:"HandoverWatch NW",tag:"NHS emergency care",repo:"handoverwatch-nw",live:"/handoverwatch/",
     kpis:[[19,"","North West NHS trusts",0],[2301,"","daily handover records",0],[450,"","trust-months with a quality indicator",0]],
     steps:["Published NHS returns","Data quality checks","Trust-level metrics","Forecast backtest","Interactive dashboard"],
@@ -804,25 +806,25 @@ const CASES={
   retail:{title:"Retail Demand Copilot",tag:"Forecasting & decisions",repo:"retail-demand-copilot",
     kpis:[[2499,"","£ lower cost per week vs moving average",0],[75,"%","agent answers correct",0],[1.07,"M","real order lines",2]],
     steps:["1.07M order lines","Weekly panel, 100 products","LightGBM quantiles","0.875 newsvendor order","FastAPI tools","Verified LLM agent"],
-    rows:[["Problem","Turn demand forecasts into order quantities that cost less, and let planners ask questions without the model inventing numbers."],["Method","Global LightGBM quantile models retrained every week; the champion order policy chosen on validation weeks and scored once on 12 held-out weeks, with product-block bootstrap CIs."],["Results","Ordering at the cost-optimal 0.875 quantile cost <strong>£2,499 a week less</strong> than ordering the moving average (95% CI £1,922–£3,166) and £417 less than a tuned safety stock. Point accuracy was not significantly better (WAPE 47.1% vs 49.5%)."],["Elasticity","Bulk discounts inflate price elasticity from −1.36 (list price) to −3.08 (revenue ÷ units) in a two-way fixed-effects model."],["Agent","qwen2.5:7b via Ollama: <strong>75%</strong> correct on 32 answerable questions, 8/8 correct refusals, no wrong numbers. The number verifier caught nothing and cost 6 points through false refusals."]],
+    rows:[["Problem","Turn demand forecasts into order quantities that cost less, and let planners ask questions without the model inventing numbers."],["Method","Global LightGBM quantile models retrained every week; the champion order policy chosen on validation weeks and scored once on 12 held-out weeks, with product-block bootstrap CIs."],["Results","Ordering at the cost-optimal 0.875 quantile cost <strong>£2,499 a week less</strong> than ordering the moving average (95% CI £1,922-£3,166) and £417 less than a tuned safety stock. Point accuracy was not significantly better (WAPE 47.1% vs 49.5%)."],["Elasticity","Bulk discounts inflate price elasticity from −1.36 (list price) to −3.08 (revenue ÷ units) in a two-way fixed-effects model."],["Agent","qwen2.5:7b via Ollama: <strong>75%</strong> correct on 32 answerable questions, 8/8 correct refusals, no wrong numbers. The number verifier caught nothing and cost 6 points through false refusals."]],
     bars:{t:"Cost per week on held-out weeks (£, assumed rates)",u:"",max:9000,d:[["Moving average",8362],["Moving average + safety stock",6281],["LightGBM 0.875 quantile",5864]]},
-    limits:["Cost rates (35% lost margin, 5% holding) are assumptions.","The p10–p90 intervals cover 72.8% of actuals, short of 80%."]},
+    limits:["Cost rates (35% lost margin, 5% holding) are assumptions.","The p10-p90 intervals cover 72.8% of actuals, short of 80%."]},
   uplift:{title:"Email Uplift Targeting",tag:"Causal inference",repo:"email-uplift-targeting",
     kpis:[[64000,"","customers in a randomised test",0],[7.7,"pp","visit lift, men's email",1],[82,"%","of extra visits from top half",0]],
     steps:["Randomised test","Balance check","Effects + Holm","Subgroups","Uplift models + Qini","Policy value (IPW)"],
-    rows:[["Problem","Decide who should get which email, from a real test where 64,000 customers were randomly sent a men's email, a women's email or nothing."],["Effects","Men's email: <strong>+7.7 pp visits</strong> and +$0.77 spend per customer (95% CI $0.49–$1.05). Women's email: +4.5 pp, almost entirely among women's-wear buyers (+7.3 vs +1.1 pp, interaction p &lt; 0.001)."],["Models","S-, T-, X-learner and class transformation, chosen on validation by Qini. For the women's email the top half reached 82% of the extra visits; for the men's email no model beat random."],["Decision","Six policies valued by inverse propensity weighting: none significantly beat emailing everyone the men's email (+$56 per 1,000 customers, CI −$60 to +$168)."]],
+    rows:[["Problem","Decide who should get which email, from a real test where 64,000 customers were randomly sent a men's email, a women's email or nothing."],["Effects","Men's email: <strong>+7.7 pp visits</strong> and +$0.77 spend per customer (95% CI $0.49-$1.05). Women's email: +4.5 pp, almost entirely among women's-wear buyers (+7.3 vs +1.1 pp, interaction p &lt; 0.001)."],["Models","S-, T-, X-learner and class transformation, chosen on validation by Qini. For the women's email the top half reached 82% of the extra visits; for the men's email no model beat random."],["Decision","Six policies valued by inverse propensity weighting: none significantly beat emailing everyone the men's email (+$56 per 1,000 customers, CI −$60 to +$168)."]],
     bars:{t:"Visit lift by subgroup (pp)",u:" pp",max:10,dp:1,d:[["Men's email, all",7.7],["Women's email, all",4.5],["Women's email, women's buyers",7.3],["Women's email, men's buyers",2.2]]},
     limits:["A two-week window from 2008.","Margin and email cost are assumptions; the visit and spend effects are not."]},
   retention:{title:"Customer Retention & CLV",tag:"Customer analytics",repo:"customer-retention-clv",
     kpis:[[0.804,"","churn ROC-AUC, out of time",3],[43.5,"%","lost revenue reached, 500 contacts",1],[1363,"","customers per arm for a 5 pp test",0]],
     steps:["5,852 customers","Features before cutoff","Churn model","BG/NBD lifetime value","Value-at-risk ranking","Test sizing"],
-    rows:[["Problem","Find who will stop buying, what they are worth, and who to contact first."],["Churn","Trained on customers as of Nov 2010, tested on customers as of Jun 2011: logistic regression <strong>ROC-AUC 0.804</strong>, beating LightGBM by 0.016 (95% CI 0.008–0.023)."],["Targeting","With 500 contacts, ranking by churn risk alone reached <strong>0%</strong> of revenue lost to churn (its top picks had already left); risk × 12-month spend reached <strong>43.5%</strong> (random 10.2%)."],["Model failure","BG/NBD gives every one-time buyer a 100% chance of being active; 72.8% never returned (AUC 0.44 as a churn score)."],["Agent","qwen2.5:7b answered all 24 answerable questions correctly and refused all 6 it should."]],
+    rows:[["Problem","Find who will stop buying, what they are worth, and who to contact first."],["Churn","Trained on customers as of Nov 2010, tested on customers as of Jun 2011: logistic regression <strong>ROC-AUC 0.804</strong>, beating LightGBM by 0.016 (95% CI 0.008-0.023)."],["Targeting","With 500 contacts, ranking by churn risk alone reached <strong>0%</strong> of revenue lost to churn (its top picks had already left); risk × 12-month spend reached <strong>43.5%</strong> (random 10.2%)."],["Model failure","BG/NBD gives every one-time buyer a 100% chance of being active; 72.8% never returned (AUC 0.44 as a churn score)."],["Agent","qwen2.5:7b answered all 24 answerable questions correctly and refused all 6 it should."]],
     bars:{t:"Share of revenue lost to churn reached (500 contacts)",u:"%",max:50,dp:1,d:[["Random",10.2],["Highest churn risk",0],["Risk × 12-month spend",43.5]]},
     limits:["One test cutoff and a 188-day window.","Whether an offer would keep these customers is unknown without a test."]},
   reviews:{title:"Review Insights",tag:"NLP & grounded Q&A",repo:"review-insights-rag",
     kpis:[[2.75,"×","odds of not recommending, fabric complaints",2],[0.962,"","classifier ROC-AUC",3],[0,"","unsupported answers with checks",0]],
     steps:["22,621 reviews","Aspect rules","Odds ratios","Product-grouped classifier","BM25 / LSA / hybrid","Citation-checked agent"],
-    rows:[["Problem","Learn which complaints go with customers not recommending, and answer questions from reviews without inventing anything."],["Aspects","Fabric-quality complaints: <strong>2.75×</strong> the odds of not recommending (95% CI 2.52–3.01); runs large 1.71×; runs small no effect (1.05); comfort 0.27×."],["Retrieval","Label-free known-item benchmark on 1,000 held-out queries: BM25 Recall@10 14.0% vs hybrid 9.6% vs dense LSA 4.3%, so the dense retriever was dropped."],["Agent","With checks qwen2.5:7b gave <strong>no</strong> unsupported answers; without them it invented a citation 5 times and misstated a figure by 10× once, at the same 61% supported accuracy."]],
+    rows:[["Problem","Learn which complaints go with customers not recommending, and answer questions from reviews without inventing anything."],["Aspects","Fabric-quality complaints: <strong>2.75×</strong> the odds of not recommending (95% CI 2.52-3.01); runs large 1.71×; runs small no effect (1.05); comfort 0.27×."],["Retrieval","Label-free known-item benchmark on 1,000 held-out queries: BM25 Recall@10 14.0% vs hybrid 9.6% vs dense LSA 4.3%, so the dense retriever was dropped."],["Agent","With checks qwen2.5:7b gave <strong>no</strong> unsupported answers; without them it invented a citation 5 times and misstated a figure by 10× once, at the same 61% supported accuracy."]],
     bars:{t:"Odds ratio for not recommending",u:"×",max:3,dp:2,d:[["Fabric quality",2.75],["Runs large",1.71],["Length",1.28],["Runs small",1.05],["Comfort",0.27]]},
     limits:["Aspect rules are lexical and not yet audited by hand.","No neural embeddings were compared."]},
   dqm:{title:"Data Quality Monitoring",tag:"Data engineering",repo:"data-quality-monitoring",
@@ -856,7 +858,7 @@ const CASES={
   pfa:{title:"Patient Feedback Analyser",tag:"NLP",repo:"patient-feedback-analyser",
     kpis:[[0.868,"","macro-F1",3],[215063,"","patient reviews",0],[26819,"","leaked duplicates removed",0]],
     steps:["215k reviews","De-duplicate (leakage)","TF-IDF features","Logistic regression vs CNN","spaCy NER + odds ratios","BERTopic themes"],
-    rows:[["Problem","Classify patient drug reviews and find which side effects drive negative experiences."],["Data","215,063 reviews. <strong>26,819 test reviews were duplicated in training</strong>, so I removed them before scoring anything."],["Model","TF-IDF + logistic regression reached <strong>macro-F1 0.868</strong> (95% CI 0.861–0.874), beat a TensorFlow CNN (0.849) and held 0.841 on 20 conditions never seen in training."],["Insight","spaCy/scispaCy NER and odds ratios link side effects to negative reviews; BERTopic surfaces complaint themes."]],
+    rows:[["Problem","Classify patient drug reviews and find which side effects drive negative experiences."],["Data","215,063 reviews. <strong>26,819 test reviews were duplicated in training</strong>, so I removed them before scoring anything."],["Model","TF-IDF + logistic regression reached <strong>macro-F1 0.868</strong> (95% CI 0.861-0.874), beat a TensorFlow CNN (0.849) and held 0.841 on 20 conditions never seen in training."],["Insight","spaCy/scispaCy NER and odds ratios link side effects to negative reviews; BERTopic surfaces complaint themes."]],
     bars:{t:"Macro-F1 (axis from 0.80)",min:0.8,max:0.9,dp:3,d:[["Logistic regression",0.868],["TensorFlow CNN",0.849],["LR on 20 unseen conditions",0.841]]},
     limits:["A SageMaker training and deployment pipeline is written; the cloud run is waiting on an AWS quota increase, so no SageMaker results are claimed yet.","Odds ratios show association, not cause."]},
   macro:{title:"Macro Forecast Agent",tag:"Agents & Forecasting",repo:"macro-forecast-agent",
@@ -933,7 +935,7 @@ const CASES={
     kpis:[[0.17,"%","fraud rate",2],[284,"k","transactions",0],[300,"ms","latency budget",0]],
     steps:["ULB transactions","Time-ordered split","XGBoost (class-weighted)","Threshold for min precision","PSI drift + latency checks"],
     rows:[["Problem","Detect fraud at 0.17% prevalence the way a fraud team needs: PR-AUC, alert precision, delayed labels and drift."],["Method","Class weighting, a time-ordered split, a threshold tuned for the highest recall at a minimum precision, a label-delay experiment, PSI drift per feature and p50/p95/p99 latency against a 300 ms budget."],["Status","The pipeline and tests are built; the results table is not filled in yet, so no metrics are claimed."]],
-    limits:["V1–V28 are anonymised PCA features, which limits feature engineering and explainability."]},
+    limits:["V1-V28 are anonymised PCA features, which limits feature engineering and explainability."]},
   qlora:{title:"QLoRA Fine-Tuning Pipeline",tag:"LLM fine-tuning",repo:"qlora-finetune-pipeline",
     kpis:[[4,"-bit","NF4 base model",0]],
     steps:["Seeded synthetic data","De-duplicated splits","QLoRA training","Base vs tuned eval","FastAPI in Docker (offline)"],
@@ -953,12 +955,12 @@ const CASES={
   mlops:{title:"MLOps Platform",tag:"MLOps",repo:"mlops-platform",
     kpis:[[0.835,"","churn model ROC-AUC",3],[7043,"","customers",0],[4,"","K8s manifests validated",0]],
     steps:["pandera validation","Optuna HPO (LightGBM)","MLflow registry","FastAPI + Kubernetes","PSI/KS drift","Prefect + CI + Terraform"],
-    rows:[["Problem","Take a model from raw CSV to a registered, served, monitored system — the engineering around the model, not just the model."],["Pipeline","pandera schema validation catches dirty data; Optuna tunes a LightGBM pipeline (PR-AUC under CV, scored once on test, <strong>ROC-AUC 0.835</strong>); every run is tracked in MLflow with the best model versioned in the registry."],["Serving","FastAPI with health/readiness probes and Prometheus metrics in a hardened non-root container on Kubernetes (Deployment, Service, HPA autoscaling)."],["Monitoring","A PSI + KS drift report fires on an injected covariate shift and stays quiet on a control resample."],["Automation","A Prefect flow chains ingest → validate → train → monitor; GitHub Actions trains, tests, builds the Docker image and validates the Kubernetes manifests against the 1.29 schema; Terraform describes the S3 + ECR footprint."]],
+    rows:[["Problem","Take a model from raw CSV to a registered, served, monitored system - the engineering around the model, not just the model."],["Pipeline","pandera schema validation catches dirty data; Optuna tunes a LightGBM pipeline (PR-AUC under CV, scored once on test, <strong>ROC-AUC 0.835</strong>); every run is tracked in MLflow with the best model versioned in the registry."],["Serving","FastAPI with health/readiness probes and Prometheus metrics in a hardened non-root container on Kubernetes (Deployment, Service, HPA autoscaling)."],["Monitoring","A PSI + KS drift report fires on an injected covariate shift and stays quiet on a control resample."],["Automation","A Prefect flow chains ingest → validate → train → monitor; GitHub Actions trains, tests, builds the Docker image and validates the Kubernetes manifests against the 1.29 schema; Terraform describes the S3 + ECR footprint."]],
     limits:["The churn dataset is a swappable payload; the point is the platform, so the model number is not tuned for show.","Docker build, a live cluster and terraform apply are authored and statically validated, not run in CI."]},
   dlsuite:{title:"Deep Learning Suite",tag:"Deep learning",repo:"deep-learning-suite",
     kpis:[[98.1,"%","vision CNN accuracy",1],[7.3,"%","params trained with LoRA",1],[4,"","tasks, one harness",0]],
     steps:["Shared Lightning harness","Vision CNN","Time-series LSTM","Text Transformer + LoRA","MF recommender","ONNX export"],
-    rows:[["Idea","One reusable training harness that serves four tasks differing only in model and data, not training code."],["Tasks","Vision CNN <strong>98.1%</strong> on digits; an LSTM forecaster beats the last-value baseline (MAE 0.427 vs 0.500); a from-scratch Transformer reaches <strong>95.5%</strong> on SMS-spam; a matrix-factorisation recommender beats the global-mean baseline (RMSE 1.655 vs 1.843) on 120k real ratings."],["LoRA","Implemented from scratch: freezing the backbone and training only <strong>7.3% of parameters</strong> still reaches 93.1% accuracy — the PEFT trade-off, measured."],["Engineering","Every task exports to ONNX (checked by onnxruntime); a 5-test suite and CI smoke-train all four on each push."]],
+    rows:[["Idea","One reusable training harness that serves four tasks differing only in model and data, not training code."],["Tasks","Vision CNN <strong>98.1%</strong> on digits; an LSTM forecaster beats the last-value baseline (MAE 0.427 vs 0.500); a from-scratch Transformer reaches <strong>95.5%</strong> on SMS-spam; a matrix-factorisation recommender beats the global-mean baseline (RMSE 1.655 vs 1.843) on 120k real ratings."],["LoRA","Implemented from scratch: freezing the backbone and training only <strong>7.3% of parameters</strong> still reaches 93.1% accuracy - the PEFT trade-off, measured."],["Engineering","Every task exports to ONNX (checked by onnxruntime); a 5-test suite and CI smoke-train all four on each push."]],
     bars:{t:"Test accuracy (%)",u:"%",max:100,dp:1,d:[["Vision CNN",98.1],["Text Transformer",95.5],["Text + LoRA (7.3% params)",93.1]]},
     limits:["No HuggingFace or torchvision access, so LoRA is implemented from scratch and vision uses bundled digits.","Models are small by design; the harness, not leaderboard numbers, is the point."]}
 };
@@ -1006,7 +1008,7 @@ function openCase(key,opener){
   const C1="#f2f2ee", C2="#7a7a76";
   const CH=[
     {id:"retail",tab:"Ordering cost",title:"Retail Demand Copilot: what each ordering policy cost",sub:"12 held-out weeks, 100 products; policy chosen on validation weeks.",
-     series:["Moving average","LightGBM 0.875 quantile"],repo:"retail-demand-copilot",note:"Cost rates (35% lost margin, 5% holding) are assumptions. 95% CI for the saving: £1,922–£3,166 a week.",
+     series:["Moving average","LightGBM 0.875 quantile"],repo:"retail-demand-copilot",note:"Cost rates (35% lost margin, 5% holding) are assumptions. 95% CI for the saving: £1,922-£3,166 a week.",
      metrics:{"Cost per week":{unit:"£",min:0,max:9000,fmt:v=>"£"+Math.round(v).toLocaleString("en-GB"),lower:true,groups:[["Test weeks",[8362,5864]]]}}},
     {id:"agents",tab:"LLM checks",title:"Review Insights agent: what the citation checks changed",sub:"qwen2.5:7b on 18 answerable questions; every answer checked against what the tools returned.",
      series:["With checks","Without checks"],repo:"review-insights-rag",note:"Without checks the model invented a citation 5 times and misstated one figure by 10x.",
@@ -1027,7 +1029,7 @@ function openCase(key,opener){
      metrics:{"Accuracy":{min:0,max:1,fmt:v=>(v*100).toFixed(1)+"%",groups:[["CLIP zero-shot",[[.690,.675,.706]]],["SigLIP zero-shot",[[.779,.763,.793]]],["CLIP linear probe",[[.915,.905,.925]]],["ResNet-18 fine-tuned",[[.927,.917,.937]]],["SigLIP linear probe",[[.951,.943,.959]]]]},
               "Macro-F1":{min:0,max:1,fmt:v=>v.toFixed(3),groups:[["CLIP zero-shot",[[.694,.672,.714]]],["SigLIP zero-shot",[[.840,.820,.857]]],["CLIP linear probe",[[.860,.839,.880]]],["ResNet-18 fine-tuned",[[.890,.870,.908]]],["SigLIP linear probe",[[.928,.912,.943]]]]}}},
     {id:"pfa",tab:"Patient reviews",title:"Patient Feedback Analyser: simple model wins",sub:"215,063 drug reviews after removing 26,819 leaked duplicates.",
-     series:["Macro-F1"],repo:"patient-feedback-analyser",note:"The 0.868 result has a 95% CI of 0.861–0.874.",
+     series:["Macro-F1"],repo:"patient-feedback-analyser",note:"The 0.868 result has a 95% CI of 0.861-0.874.",
      metrics:{"Macro-F1":{min:.8,max:.9,fmt:v=>v.toFixed(3),groups:[["TF-IDF + logistic regression",[[.868,.861,.874]]],["TensorFlow/Keras CNN",[.849]],["Logistic regression, 20 unseen conditions",[.841]]]}}},
     {id:"fc",tab:"Forecasting",title:"Forecasts vs the naive benchmark",sub:"12-month-ahead RMSE as a share of the no-change forecast's error. Below 1.0 beats naive.",
      series:["RMSE vs naive"],repo:"uk-cpi-forecasting",note:"UK CPI: ARX 4.19pp vs naive 4.83pp over a 60-origin backtest, Diebold-Mariano tested.",
@@ -1058,20 +1060,20 @@ function openCase(key,opener){
     const ns=c.series.length, cols=c.id==="filings"?[C2,C1]:[C1,C2];
     leg.innerHTML=ns>1?c.series.map((s,i)=>`<span><i style="background:${cols[i]}"></i>${esc(s)}</span>`).join(""):"";
     // layout
-    const W=880, L=Math.min(300,Math.max(...m.groups.map(g=>g[0].length))*7.4+24), R=70, bh=20, gap=4, gpad=22;
-    const gh=ns*bh+(ns-1)*gap, H=26+m.groups.length*(gh+gpad)+28;
+    const narrow=plot.clientWidth>0&&plot.clientWidth<620, W=narrow?plot.clientWidth:880, L=narrow?4:Math.min(300,Math.max(...m.groups.map(g=>g[0].length))*7.4+24), R=narrow?56:70, bh=20, gap=4, gpad=narrow?38:22, top=narrow?44:26;
+    const gh=ns*bh+(ns-1)*gap, H=top+m.groups.length*(gh+gpad)+28;
     svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=""; svg.classList.remove("on","dim");
     const x=v=>L+(Math.max(m.min,Math.min(m.max,v))-m.min)/(m.max-m.min)*(W-L-R);
     // gridlines + axis
-    const ticks=5;
+    const ticks=narrow?2:5;
     for(let t=0;t<=ticks;t++){ const v=m.min+(m.max-m.min)*t/ticks, X=x(v);
       el("line",{x1:X,x2:X,y1:14,y2:H-24,class:"gl"},svg);
       const tx=el("text",{x:X,y:H-6,"text-anchor":"middle",class:"ax"},svg); tx.textContent=m.fmt(v).replace(/\.0+(%|×)?$/,"$1"); }
     if(m.ref){ const X=x(m.ref[0]); el("line",{x1:X,x2:X,y1:8,y2:H-24,class:"ref"},svg); const t=el("text",{x:X+6,y:16,class:"reft"},svg); t.textContent=m.ref[1]; }
     const rows=[];
     m.groups.forEach(([gname,vals],gi)=>{
-      const y0=26+gi*(gh+gpad);
-      const lt=el("text",{x:L-14,y:y0+gh/2+4,"text-anchor":"end",class:"lbl"},svg); lt.textContent=gname;
+      const y0=top+gi*(gh+gpad);
+      const lt=el("text",{x:narrow?L:L-14,y:narrow?y0-8:y0+gh/2+4,"text-anchor":narrow?"start":"end",class:"lbl"},svg); lt.textContent=gname;
       vals.forEach((raw,si)=>{
         const [v,lo,hi]=Array.isArray(raw)?raw:[raw]; const y=y0+si*(bh+gap);
         const g=el("g",{class:"m"},svg);
@@ -1080,11 +1082,11 @@ function openCase(key,opener){
         const vt=el("text",{x:Math.max(x(v),hi!=null?x(hi):0)+8,y:y+bh/2+4,class:"val"},g); vt.textContent=m.fmt(v);
         const hit=el("rect",{x:L-4,y:y-gap/2,width:W-L-R+4,height:bh+gap,class:"hit",tabindex:0,role:"img","aria-label":`${gname}${ns>1?", "+c.series[si]:""}: ${m.fmt(v)}${lo!=null?`, 95% CI ${m.fmt(lo)} to ${m.fmt(hi)}`:""}`},g);
         const show=()=>{ svg.classList.add("dim"); const pr=plot.getBoundingClientRect(), br=svg.getBoundingClientRect(), k=br.width/W;
-          tip.innerHTML=`<small>${esc(gname)}${ns>1?" · "+esc(c.series[si]):""}</small><b>${esc(m.fmt(v))}</b>${lo!=null?`<small>95% CI ${esc(m.fmt(lo))}–${esc(m.fmt(hi))}</small>`:""}`;
+          tip.innerHTML=`<small>${esc(gname)}${ns>1?" · "+esc(c.series[si]):""}</small><b>${esc(m.fmt(v))}</b>${lo!=null?`<small>95% CI ${esc(m.fmt(lo))}-${esc(m.fmt(hi))}</small>`:""}`;
           tip.style.left=Math.min(br.width-90,Math.max(90,x(v)*k))+"px"; tip.style.top=(y*k)+"px"; tip.classList.add("on"); };
         const hide=()=>{ svg.classList.remove("dim"); tip.classList.remove("on"); };
         hit.addEventListener("mouseenter",show); hit.addEventListener("focus",show); hit.addEventListener("mouseleave",hide); hit.addEventListener("blur",hide);
-        rows.push([gname,ns>1?c.series[si]:met,m.fmt(v),lo!=null?`${m.fmt(lo)}–${m.fmt(hi)}`:""]);
+        rows.push([gname,ns>1?c.series[si]:met,m.fmt(v),lo!=null?`${m.fmt(lo)}-${m.fmt(hi)}`:""]);
       });
     });
     const hasCI=rows.some(r=>r[3]);
@@ -1093,6 +1095,7 @@ function openCase(key,opener){
   }
   tblBtn.addEventListener("click",()=>{ const on=tbl.hidden; tbl.hidden=!on; plot.hidden=on; tblBtn.setAttribute("aria-pressed",on); tblBtn.textContent=on?"Chart view":"Table view"; });
   pick(0);
+  let lastW=innerWidth; addEventListener("resize",()=>{ if(innerWidth!==lastW){ lastW=innerWidth; draw(); } });
   new IntersectionObserver((es,o)=>es.forEach(en=>{ if(en.isIntersecting){ shown=true; svg.classList.add("on"); o.disconnect(); } }),{threshold:.3}).observe(plot);
 })();
 
@@ -1123,7 +1126,7 @@ function openCase(key,opener){
     const distance=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
     const count=300;
     const duration=1020;
-    // Each frame blooms from the toggle; the edge is torn, marbled ink — tapered fingers + fine filaments.
+    // Each frame blooms from the toggle; the edge is torn, marbled ink - tapered fingers + fine filaments.
     const frames=Array.from({length:40},(_,i)=>{
       const time=i/39;
       const growth=time*time*(3-2*time);
@@ -1199,7 +1202,7 @@ function openCase(key,opener){
 /* ---------- tech stack ---------- */
 (function(){
   const P=["Filings Analyst Agent","Fraud Lakehouse","Patient Feedback Analyser","Macro Forecast Agent","FinMine","RAG Pro","Bending Spoons Analysis","Fraud Detection on Azure ML"];
-  const JOB={filed:"Filed (AI / ML Engineer)",dhl:"DHL (AI Engineer)"};
+  const JOB={filed:"Filed (Member of Technical Staff)",dhl:"DHL (RPA Developer)"};
   const T=[
     ["LLMs & agents",{LangGraph:[0,3],LangChain:[0],RAG:[0,5,"filed"],"Hybrid retrieval":[0,5],ChromaDB:[0],pgvector:["filed"],GraphRAG:[4],MCP:[0],Guardrails:[0,3],"Llama 3 / Qwen2.5":[0,"filed"]}],
     ["Machine learning",{"scikit-learn":[2],XGBoost:[1,7],PyTorch:["filed"],TensorFlow:[2],"Hugging Face":["filed"],LayoutLMv3:["filed"],spaCy:[2],BERTopic:[2],SHAP:[1],"Time series":[3]}],
@@ -1286,7 +1289,7 @@ function openCase(key,opener){
   form.addEventListener("submit",async e=>{ e.preventDefault(); const good=["fn","em","ms"].map(check); if(good.includes(false)){ form.querySelector('[aria-invalid="true"]').focus(); return; }
     if(!ok.checked){ okErr.textContent="Please tick the box to give permission to be contacted."; ok.focus(); return; }
     const btn=form.querySelector(".send"), label=btn.textContent;
-    const body=`Hi Chrish,\n\n${ms.value.trim()}\n\n— ${fn.value.trim()}\n${em.value.trim()}`;
+    const body=`Hi Chrish,\n\n${ms.value.trim()}\n\n- ${fn.value.trim()}\n${em.value.trim()}`;
     const href=`mailto:chrishpepfelixa@gmail.com?subject=${encodeURIComponent("Portfolio enquiry from "+fn.value.trim())}&body=${encodeURIComponent(body)}`;
     btn.disabled=true; btn.textContent="Sending…";
     try{
@@ -1296,7 +1299,7 @@ function openCase(key,opener){
       if(!r.ok||String(j.success)==="false") throw new Error(j.message||"send failed");
       ["fn","em","ms"].forEach(id=>document.getElementById(id).closest(".fld").style.display="none");
       form.querySelector(".consent").style.display="none"; btn.style.display="none"; const fn2=form.querySelector(".fnote"); if(fn2) fn2.style.display="none";
-      done.hidden=false; done.innerHTML=`<b>Message sent.</b> Thanks ${esc(fn.value.trim())} — Chrish will reply to ${esc(em.value.trim())} soon.`; say("Message sent");
+      done.hidden=false; done.innerHTML=`<b>Message sent.</b> Thanks ${esc(fn.value.trim())} - Chrish will reply to ${esc(em.value.trim())} soon.`; say("Message sent");
     }catch(err){
       btn.disabled=false; btn.textContent=label;
       done.hidden=false; done.innerHTML=`Couldn't send automatically. <a href="${href}">Open it in your email app</a> or <a href="#" id="cpy">copy the message</a> and send it to chrishpepfelixa@gmail.com.`;
@@ -1349,7 +1352,7 @@ function openCase(key,opener){
   const KB=[
     {k:"hire why should strength strong best good fit",a:"Chrish ships working ML and LLM systems and measures them honestly. At Filed he took tax-document extraction to F1 0.94 across 200+ files a day, and in his own projects every headline number comes from a held-out test, including the ablations that went against him."},
     {k:"project strongest favourite main proud filings analyst agent rag",a:"The Filings Analyst Agent: LangGraph researcher and verifier agents answer questions on SEC 10-Ks with a citation for every claim. Error analysis took accuracy from 91.2% to 100% on the same 80 questions (97.9% across all 95). On 15 held-out questions the verifier cost accuracy (86.7% vs 93.3%), and he published that. <a href='#' data-case='filings'>Open the case study</a>."},
-    {k:"retail demand forecast forecasting inventory order newsvendor copilot elasticity",a:"Retail Demand Copilot: LightGBM quantile forecasts for 100 products from 1.07M real order lines. Ordering at the cost-optimal 0.875 quantile cost £2,499 a week less than a moving-average order (95% CI £1,922–£3,166), even though point accuracy was not significantly better. A qwen2.5:7b agent on its FastAPI tools answered 75% correctly with no wrong numbers. <a href='#' data-case='retail'>Open the case study</a>."},
+    {k:"retail demand forecast forecasting inventory order newsvendor copilot elasticity",a:"Retail Demand Copilot: LightGBM quantile forecasts for 100 products from 1.07M real order lines. Ordering at the cost-optimal 0.875 quantile cost £2,499 a week less than a moving-average order (95% CI £1,922-£3,166), even though point accuracy was not significantly better. A qwen2.5:7b agent on its FastAPI tools answered 75% correctly with no wrong numbers. <a href='#' data-case='retail'>Open the case study</a>."},
     {k:"uplift causal experiment randomised randomized ab test email targeting treatment",a:"Email Uplift Targeting: a real randomised test of 64,000 customers. The men's email lifted visits 7.7 points; the women's email worked almost only for women's-wear buyers. Uplift models found that pattern, but no targeting rule significantly beat emailing everyone, and the write-up says so. <a href='#' data-case='uplift'>Open the case study</a>."},
     {k:"churn retention clv lifetime value customer survival cox kaplan",a:"Customer Retention & CLV: an out-of-time churn model (ROC-AUC 0.804) and BG/NBD lifetime value on 5,852 real customers. Ranking by churn risk alone reached 0% of the revenue lost to churn; risk × spend reached 43.5% with 500 contacts. <a href='#' data-case='retention'>Open the case study</a>."},
     {k:"review reviews nlp hallucination citation grounding verifier checks",a:"Review Insights: across 22,621 real reviews, fabric complaints carry 2.75× the odds of not recommending. Its LLM analyst checks every citation and number: with checks it gave no unsupported answers; without them it invented citations 5 times. <a href='#' data-case='reviews'>Open the case study</a>."},
@@ -1357,8 +1360,8 @@ function openCase(key,opener){
     {k:"deploy production mlops serve api docker azure databricks cloud endpoint",a:"Yes. FastAPI and Docker services, an MCP server, MLflow on Databricks for his fraud model, and the same model on an Azure ML managed online endpoint (p95 121 ms) with a model registry."},
     {k:"right work visa uk authorised sponsorship relocate location based where live",a:"He's authorised to work in the UK, based in Liverpool and open to relocation. Preferred locations include Liverpool, London and Manchester, on-site, hybrid or remote."},
     {k:"looking role roles job want open seeking position",a:"AI Engineer, Machine Learning Engineer or Data Scientist roles in the UK, ideally on LLM agents, retrieval or applied ML where evaluation matters."},
-    {k:"experience filed dhl work history job career years",a:"2.5+ years. At Filed (tax-tech startup, Sep–Dec 2025) he built extraction and retrieval for US tax forms: F1 0.94, Recall@5 94.2%. At DHL Global Forwarding (Dec 2021 – Feb 2024) he automated logistics workflows, saving 250+ hours a month and cutting data-entry errors by 99%."},
-    {k:"education msc degree university liverpool study student graduate dissertation finmine",a:"MSc Data Science & AI at the University of Liverpool (Jan 2026 – Jan 2027, graduating May 2027). His dissertation, FinMine, extracts financial statements from SEC EDGAR filings: F1 0.885 on 11 held-out 10-Ks. BE in Electronics & Communication, St. Joseph's College of Engineering, First Class."},
+    {k:"experience filed dhl work history job career years",a:"2.5+ years. At Filed (tax-tech startup, Sep-Dec 2025) he built extraction and retrieval for US tax forms: F1 0.94, Recall@5 94.2%. At DHL Global Forwarding (Dec 2021 - Feb 2024) he automated logistics workflows, saving 250+ hours a month and cutting data-entry errors by 99%."},
+    {k:"education msc degree university liverpool study student graduate dissertation finmine",a:"MSc Data Science & AI at the University of Liverpool (Jan 2026 - Jan 2027, graduating May 2027). His dissertation, FinMine, extracts financial statements from SEC EDGAR filings: F1 0.885 on 11 held-out 10-Ks. BE in Electronics & Communication, St. Joseph's College of Engineering, First Class."},
     {k:"skills stack tech tools python languages know use framework",a:"Python, SQL, PyTorch, scikit-learn, XGBoost, Hugging Face, LangGraph, RAG with BM25 + ChromaDB, Databricks, MLflow, Azure ML, PySpark, Delta Lake, Docker and FastAPI. See the <a href='#stack'>Tech Stack</a> section for where each was used."},
     {k:"fraud lakehouse xgboost transactions",a:"Fraud Lakehouse: 6.36M transactions through bronze, silver and gold Delta tables to an XGBoost + SHAP model in MLflow. PR-AUC 0.994 on a held-out period. <a href='#' data-case='fraud'>Open the case study</a>."},
     {k:"contact email phone reach talk linkedin cv resume",a:"Email <a href='mailto:chrishpepfelixa@gmail.com'>chrishpepfelixa@gmail.com</a> or call +44 7587 872769. <a href='Chrish_Pep_Felix_A_CV.pdf' download>Download his CV</a>, or connect on <a href='https://www.linkedin.com/in/chrish-pep-felix' target='_blank' rel='noopener'>LinkedIn</a>."},
@@ -1455,14 +1458,14 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $=function(s){return document.querySelector(s);};
 
-  /* 01 — theme: ⌘/Ctrl+J shortcut + system-pref on first visit */
+  /* 01 - theme: ⌘/Ctrl+J shortcut + system-pref on first visit */
   (function(){
     var tb=document.getElementById("themeBtn");
     addEventListener("keydown",function(e){ if((e.metaKey||e.ctrlKey)&&(e.key==="j"||e.key==="J")){ e.preventDefault(); tb&&tb.click(); } });
     try{ if(!localStorage.getItem("chrish-theme") && matchMedia("(prefers-color-scheme: light)").matches){ document.documentElement.dataset.theme="light"; if(tb){tb.textContent="☾";tb.setAttribute("aria-label","Switch to dark mode");} } }catch(e){}
   })();
 
-  /* 02 — case-study reading progress */
+  /* 02 - case-study reading progress */
   (function(){
     var body=document.getElementById("caseBody"), bar=document.getElementById("caseProgBar");
     if(!body||!bar) return;
@@ -1472,7 +1475,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
     if(dlg){ new MutationObserver(function(){ if(dlg.open){ body.scrollTop=0; bar.style.width="0%"; } }).observe(dlg,{attributes:true,attributeFilter:["open"]}); }
   })();
 
-  /* 03 — skeleton transition on the project grid (overlay that fades as content settles) */
+  /* 03 - skeleton transition on the project grid (overlay that fades as content settles) */
   (function(){
     var grid=document.getElementById("pgrid"); if(!grid||reduce) return;
     grid.style.position="relative";
@@ -1486,7 +1489,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
     setTimeout(function(){ clearInterval(t); fade(); }, 4000); // safety
   })();
 
-  /* 04 — contact input feedback (focus / live validity / tick / shake) */
+  /* 04 - contact input feedback (focus / live validity / tick / shake) */
   (function(){
     var checks={ fn:function(v){return v.trim().length>=2;}, em:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());}, ms:function(v){return v.trim().length>=4;} };
     Object.keys(checks).forEach(function(id){
@@ -1499,7 +1502,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
     });
   })();
 
-  /* 05 — elastic overscroll (gentle rubber-band at the ends) */
+  /* 05 - elastic overscroll (gentle rubber-band at the ends) */
   (function(){
     if(reduce) return;
     var off=0, raf=0, releasing=false;
@@ -1515,7 +1518,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
     },{passive:true});
   })();
 
-  /* 08 — floating dock */
+  /* 08 - floating dock */
   (function(){
     var dock=document.createElement("div"); dock.id="dock"; dock.setAttribute("role","toolbar"); dock.setAttribute("aria-label","Quick actions");
     var ic={ top:'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>', theme:'<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>', mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>', work:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>' };
@@ -1533,7 +1536,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
     var toggle=function(){ dock.classList.toggle("on",scrollY>620); }; addEventListener("scroll",toggle,{passive:true}); toggle();
   })();
 
-  /* 09 — particle feedback (theme toggle + contact success) */
+  /* 09 - particle feedback (theme toggle + contact success) */
   var burst=(function(){
     var cv=document.createElement("canvas"); cv.id="pfx"; cv.setAttribute("aria-hidden","true"); document.body.appendChild(cv);
     var x=cv.getContext("2d"), DPR=Math.min(2,devicePixelRatio||1), ps=[], raf=0;
