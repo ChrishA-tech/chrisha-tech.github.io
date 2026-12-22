@@ -941,7 +941,7 @@ const CASES={
     steps:["Seeded synthetic data","De-duplicated splits","QLoRA training","Base vs tuned eval","FastAPI in Docker (offline)"],
     rows:[["Problem","Turn messy financial and tax line items into strict JSON with a small open-weight model that runs locally, so documents never leave the machine."],["Method","QLoRA (4-bit NF4, double quantisation, paged 8-bit AdamW, loss on answer tokens only) with Transformers + PEFT; evaluation of JSON-valid rate, exact match, per-field accuracy, micro-F1 and latency; served offline in a CUDA Docker image."],["Status","The GPU evaluation run hasn't been published yet, so no metrics are claimed."]],
     limits:["Synthetic data is cleaner than real documents."]},
-  modelgrid:{title:"Model Grid",tag:"Front end",repo:"model-grid",live:"https://chrisha-tech.github.io/model-grid/",
+  modelgrid:{title:"Model Grid",tag:"Front end",repo:"model-grid",
     kpis:[[0,"","uses of eval()",0]],
     steps:["Cell input","Recursive-descent parser","Dependency-aware recalc","Circular-ref detection","Diff vs base case"],
     rows:[["Problem","A spreadsheet-style operating model that behaves the way finance users expect: visible formulas, precise results, nothing changing silently."],["Method","React + TypeScript with a hand-written formula engine (cell refs, arithmetic, SUM over ranges). User text never goes to eval; circular references, division by zero and bad syntax show as #ERROR. Unit tests cover precedence, ranges, errors and code injection."]],
