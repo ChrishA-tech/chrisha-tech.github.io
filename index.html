@@ -726,6 +726,8 @@ function say(m){ toast.textContent=m; toast.classList.add("show"); clearTimeout(
 async function copy(t,m){ try{ await navigator.clipboard.writeText(t); say(m); }catch{ say("Copy blocked. Select the text and copy it."); } }
 
 const GH="https://github.com/ChrishA-tech/";
+/* only these repositories are public, so only they get a code link */
+const PUBLIC=new Set(['filings-analyst-agent', 'verifier-bench', 'ai-model-validation-toolkit', 'garment-vision-eval', 'email-uplift-targeting', 'retail-demand-copilot', 'langgraph-prompt-guard', 'document-extraction-evals', 'macro-forecast-agent', 'filings-knowledge-graph', 'transit-support-agent', 'qlora-finetune-pipeline', 'rag-pro', 'customer-retention-clv', 'review-insights-rag', 'uk-cpi-forecasting', 'lending-strategy-lab', 'football-forecasting', 'patient-feedback-analyser', 'live-arxiv-recommender', 'bending-spoons-financial-analysis', 'fraud-lakehouse', 'kafka-grid-pulse-uk', 'lakehouse-medallion-pipeline', 'mlops-platform', 'llm-serving-bench', 'growth-experimentation-platform', 'fraud-azureml', 'careflow-nhs', 'operations-cost-intelligence', 'oil-price-forecasting', 'llm-prompt-guard', 'uk-macro-nowcasting-lab', 'bayesian-insurance-pricing-lab', 'enterprise-deployment-intelligence', 'sourcing-intake-agent', 'voltflex-uk', 'ae-watch-uk', 'handoverwatch-nw', 'long-running-agent-harness']);
 const PROJECTS=[
   {cat:"Energy Scheduling",title:"VoltFlex UK · Energy scheduling replay",met:"9.9% lower replay cost · 84 region-days",desc:"Compare a rolling charging optimiser with immediate charging on archived Octopus Agile tariffs. Explore costs by region or scenario, and see how the policy performs when feeds degrade.",stack:["Python","Dynamic programming","Octopus Agile"],repo:"voltflex-uk",cs:"voltflex"},
   {cat:"NHS Emergency Care",title:"HandoverWatch NW",met:"19 NHS trusts · 2,301 daily records",desc:"Explore ambulance handover delays, initial assessment and time to treatment using published North West NHS data. Compare forecast errors and export the selected series.",repo:"handoverwatch-nw",cs:"handoverwatch",big:"19 trusts"},
@@ -977,7 +979,7 @@ function openCase(key,opener){
     bars=`<div class="cbars"><h4>${esc(B.t)}</h4>${B.d.map(([l,v],i)=>{ const w=Math.max(2,(v-mn)/(mx-mn)*100); const lab=(B.dp!=null?v.toFixed(B.dp):v)+(B.u||"");
       return `<div class="cb${v===top?" best":""}" style="--d:${i}"><span class="cbl">${esc(l)}</span><span class="cbt"><i style="--w:${w}%"></i></span><span class="cbv">${esc(lab)}</span></div>`; }).join("")}</div>`; }
   const lim=(c.limits||[]).length?`<div class="climits"><h4>Limitations I'd flag</h4><ul>${c.limits.map((t,i)=>`<li style="--d:${i}">${esc(t)}</li>`).join("")}</ul></div>`:"";
-  const links=`<div class="clinks">${c.repo?`<a class="pill light" href="${GH+c.repo}" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>View the code</a>`:""}${c.live?`<a class="pill ghost" href="${c.live}" target="_blank" rel="noopener">Live demo <svg><use href="#i-arrow"/></svg></a>`:""}${c.note?`<span class="cnote">${esc(c.note)}</span>`:""}</div>`;
+  const links=`<div class="clinks">${PUBLIC.has(c.repo)?`<a class="pill light" href="${GH+c.repo}" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>View the code</a>`:""}${c.live?`<a class="pill ghost" href="${c.live}" target="_blank" rel="noopener">Live demo <svg><use href="#i-arrow"/></svg></a>`:""}${c.note?`<span class="cnote">${esc(c.note)}</span>`:""}</div>`;
   const body=document.getElementById("caseBody");
   body.innerHTML=`<div class="kpis">${kp}</div>${st?`<ol class="pipe">${st}</ol>`:""}<div class="csrows">${rows}</div>${bars}${lim}${links}`;
   body.scrollTop=0;
@@ -1050,7 +1052,7 @@ function openCase(key,opener){
     document.getElementById("chTitle").textContent=c.title;
     document.getElementById("chSub").textContent=c.sub+(m.lower?" Lower is better.":"");
     document.getElementById("chNote").textContent=c.note;
-    const a=document.getElementById("chRepo"); a.href=GH+c.repo;
+    const a=document.getElementById("chRepo"); a.href=GH+c.repo; a.hidden=!PUBLIC.has(c.repo);
     tog.innerHTML=keys.length>1?keys.map(k=>`<button type="button" aria-pressed="${k===met}">${esc(k)}</button>`).join(""):"";
     [...tog.children].forEach(b=>b.addEventListener("click",()=>{ met=b.textContent; draw(); }));
     const ns=c.series.length, cols=c.id==="filings"?[C2,C1]:[C1,C2];
@@ -1266,7 +1268,7 @@ function openCase(key,opener){
     ["chrisha-tech.github.io","This portfolio","Plain HTML, CSS and JavaScript, published with GitHub Pages.","tools",null]
   ];
   const box=document.getElementById("rlist");
-  box.innerHTML=R.map(([slug,t,d,tags,ck])=>`<a class="rrow rv" data-tags="${tags}" href="${GH+slug}" target="_blank" rel="noopener"${ck?` data-rcase="${ck}"`:""}><b>${esc(t)}</b><span>${esc(d)}</span><em>${ck?"Case study →":"GitHub ↗"}</em></a>`).join("");
+  box.innerHTML=R.filter(([slug,,,,ck])=>ck||PUBLIC.has(slug)).map(([slug,t,d,tags,ck])=>`<a class="rrow rv" data-tags="${tags}" ${PUBLIC.has(slug)?`href="${GH+slug}"`:`href="#" `} target="_blank" rel="noopener"${ck?` data-rcase="${ck}"`:""}><b>${esc(t)}</b><span>${esc(d)}</span><em>${ck?"Case study →":"GitHub ↗"}</em></a>`).join("");
   box.addEventListener("click",e=>{ const a=e.target.closest("[data-rcase]"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return; e.preventDefault(); openCase(a.dataset.rcase,a); });
   box.querySelectorAll(".rv").forEach(el=>io.observe(el));
   const bs=[...document.querySelectorAll("#rfilters .f")];

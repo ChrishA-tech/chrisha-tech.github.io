@@ -1,3 +1,4 @@
+const PUBLIC_REPOS = new Set(['filings-analyst-agent', 'verifier-bench', 'ai-model-validation-toolkit', 'garment-vision-eval', 'email-uplift-targeting', 'retail-demand-copilot', 'langgraph-prompt-guard', 'document-extraction-evals', 'macro-forecast-agent', 'filings-knowledge-graph', 'transit-support-agent', 'qlora-finetune-pipeline', 'rag-pro', 'customer-retention-clv', 'review-insights-rag', 'uk-cpi-forecasting', 'lending-strategy-lab', 'football-forecasting', 'patient-feedback-analyser', 'live-arxiv-recommender', 'bending-spoons-financial-analysis', 'fraud-lakehouse', 'kafka-grid-pulse-uk', 'lakehouse-medallion-pipeline', 'mlops-platform', 'llm-serving-bench', 'growth-experimentation-platform', 'fraud-azureml', 'careflow-nhs', 'operations-cost-intelligence', 'oil-price-forecasting', 'llm-prompt-guard', 'uk-macro-nowcasting-lab', 'bayesian-insurance-pricing-lab', 'enterprise-deployment-intelligence', 'sourcing-intake-agent', 'voltflex-uk', 'ae-watch-uk', 'handoverwatch-nw', 'long-running-agent-harness']);
 (() => {
   const byId = id => document.getElementById(id);
   const catalog = byId('skill-catalog');
@@ -28,9 +29,10 @@
       const evidence = skill.evidence.filter(source => !project.value || source[0] === project.value);
       for (const [index, [repo, file, line]] of evidence.entries()) {
         if (index) item.append(' · ');
-        const link = document.createElement('a');
+        const isPublic = PUBLIC_REPOS.has(repo);
+        const link = document.createElement(isPublic ? 'a' : 'span');
         const branch = encodeURIComponent(data.projects[repo]);
-        link.href = `https://github.com/ChrishA-tech/${encodeURIComponent(repo)}/blob/${branch}/${file}#L${line}`;
+        if (isPublic) link.href = `https://github.com/ChrishA-tech/${encodeURIComponent(repo)}/blob/${branch}/${file}#L${line}`;
         link.textContent = repo;
         item.append(link);
       }
