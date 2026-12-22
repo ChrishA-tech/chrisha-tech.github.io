@@ -85,7 +85,7 @@ function render() {
   cards(backtest && model ? [['Baseline MAE', model.baseline_mae_pp.toFixed(2) + ' pp'],
     ['Ridge MAE', model.ridge_mae_pp.toFixed(2) + ' pp'], ['Scored days', selectedRows.length]]
     : [['Published observations shown', selectedRows.length], ['Latest displayed value', selectedRows.length ?
-      selectedRows.at(-1)[1].toFixed(1) + unit : '—'], ...(handover ?
+      selectedRows.at(-1)[1].toFixed(1) + unit : '-'], ...(handover ?
         [['Known handover durations', totals[0].toLocaleString('en-GB')], ['Unknown durations', totals[1].toLocaleString('en-GB')]] : [])]);
   options(point, selectedRows.map(([date], index) => [index, date]));
   if (selectedRows.length) point.selectedIndex = selectedRows.length - 1;
