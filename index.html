@@ -541,12 +541,12 @@ html.symb-swap,html.symb-swap *{transition:none!important}
       <div class="rv">
         <h2 class="hi">Hi, I'm<br>Chrish.</h2>
         <p class="role">AI &amp; ML Engineer<br>&amp; Data Scientist.</p>
-        <p class="cur"><b>MSc Data Science &amp; AI</b>University of Liverpool · Term ends January 2027 · Award May 2027</p>
+        <p class="cur"><b>MSc Data Science &amp; AI</b>University of Liverpool · Completing January 2027 · Award May 2027</p>
       </div>
       <div class="iphoto rv"><img src="img/hero-cut.webp" alt="Chrish standing on the Liverpool waterfront" loading="lazy" style="object-position:50% 15%;background:var(--bg2)"></div>
       <div class="itext rv">
         <p>I build <b>LLM agents</b>, <b>retrieval systems</b> and <b>machine learning models</b>, and I test every one on data it hasn't seen.</p>
-        <p>2.5+ years shipping ML, LLM and data systems at Filed, a tax-tech startup, and DHL Global Forwarding. Based in Liverpool and open to relocation. My MSc ends in January 2027, and I can apply for the UK Graduate visa once the university confirms completion.</p>
+        <p>2.5+ years shipping ML, LLM and data systems at Filed, a tax-tech startup, and DHL Global Forwarding. Based in Liverpool and open to relocation. I hold a UK Student visa to May 2027 and plan to move to a Graduate visa. I would need sponsorship after that.</p>
         <div class="btns"><a class="btn solid" href="#projects">Explore projects</a><a class="btn ghost" href="Chrish_Pep_Felix_A_CV.pdf" download>Download CV</a></div>
       </div>
     </div>
@@ -635,17 +635,20 @@ html.symb-swap,html.symb-swap *{transition:none!important}
     <h2 class="h2 rv">Experience</h2>
     <div class="xp">
       <div class="xi rv"><div class="when">Oct 2025 - Jan 2026</div><div><h3>Member of Technical Staff</h3><div class="org">Filed, a tax-tech startup · Bangalore</div><ul>
-        <li>Reached extraction F1 0.94 (95% precision, 93% recall) on US tax documents (W-2, 1099, Schedule C) with schema-constrained LLM output and a PyTorch token classifier, across 200+ files a day.</li>
+        <li>Raised tax document extraction to 0.94 F1 (95% precision, 93% recall) on W-2, 1099 and Schedule C forms with PyTorch and schema-constrained LLM pipelines.</li>
+        <li>Increased throughput by about 65% across 200+ daily files with automated Python and SQL extraction pipelines.</li>
+        <li>Achieved 94.2% Recall@5 and 0.89 MRR on labelled retrieval tests with semantic chunking and a tuned pgvector index.</li>
         <li>Fine-tuned LayoutLMv3 and RoBERTa and served quantised Llama 3 locally, keeping client data in-house.</li>
-        <li>Reached Recall@5 94.2% (MRR 0.89) with semantic chunking and a tuned pgvector HNSW index; raised ingestion throughput by 65%.</li></ul></div></div>
+        <li>Cut processing costs by 15% at 95% SLA adherence by comparing model errors and modelling capacity.</li></ul></div></div>
       <div class="xi rv"><div class="when">Dec 2021 - Feb 2024</div><div><h3>RPA Developer</h3><div class="org">DHL Global Forwarding · Chennai</div><ul>
-        <li>Saved 250+ hours of manual work a month and cut data-entry errors by 99% by automating logistics workflows across SAP, CargoWise and web portals.</li>
-        <li>Cut critical downtime by 80% (99.4% uptime) through root cause analysis; mentored 4 developers and raised delivery velocity by 20%.</li>
-        <li>Delivered 45%+ cost savings across 10 client projects with variance-detection and audit pipelines in Python and SQL.</li></ul></div></div>
-      <div class="xi rv"><div class="when">Jan 2026 - Jan 2027<br>Graduating May 2027</div><div><h3>MSc Data Science &amp; AI</h3><div class="org">University of Liverpool · dissertation submitted</div><ul>
+        <li>Delivered 45%+ cost savings across 10 client projects with Python, C# and SQL checks that flagged invoices billed above contracted rates.</li>
+        <li>Saved 250+ hours a month and cut data-entry errors by 99% by automating extraction, validation and reconciliation across SAP FI, CargoWise and web portals.</li>
+        <li>Reduced critical downtime by 80%, reaching 99.4% uptime, by finding the root causes of failures across 34 automation bots.</li>
+        <li>Mentored 4 developers and raised delivery velocity by 20%.</li></ul></div></div>
+      <div class="xi rv"><div class="when">Jan 2026 - Jan 2027<br>Award May 2027</div><div><h3>MSc Data Science &amp; AI</h3><div class="org">University of Liverpool · dissertation submitted</div><ul>
         <li>Maths and statistics for AI, databases, applied AI, programming and research methods.</li>
         <li>Dissertation: FinMine, extracting financial statements from SEC EDGAR filings (F1 0.885 on 11 held-out 10-Ks) into a Neo4j knowledge graph with GraphRAG.</li></ul></div></div>
-      <div class="xi rv"><div class="when">Graduated Sep 2020</div><div><h3>BE Electronics &amp; Communication</h3><div class="org">St. Joseph's College of Engineering, Chennai · First Class</div></div></div>
+      <div class="xi rv"><div class="when">Graduated 2020</div><div><h3>BE Electronics &amp; Communication</h3><div class="org">St. Joseph's College of Engineering, Chennai · First Class</div></div></div>
     </div>
     <div class="certs rv">
       <div class="cert"><b>UiPath Solution Architect</b><span>Professional certification</span></div>
@@ -1283,6 +1286,18 @@ function openCase(key,opener){
 /* ---------- repos ---------- */
 (function(){
   const R=[
+    ["ai-model-validation-toolkit", "AI model validation toolkit", "Credit default models on 30,000 real accounts: XGBoost 0.776 ROC AUC vs 0.711 logistic, with calibration, drift and fairness checks.", "ml fin", null],
+    ["filings-knowledge-graph", "Filings knowledge graph", "Companies, people and events from live SEC filings: 104 nodes and 112 edges, each traced to its source.", "fin llm", null],
+    ["sourcing-intake-agent", "Sourcing intake agent", "Procurement intake on live UK Contracts Finder data, with policy checks and an audit trail. 54 tests.", "llm", null],
+    ["live-arxiv-recommender", "Live arXiv recommender", "Content-based paper recommender: NDCG@10 0.551 vs 0.396 for recency. Popularity still won at 0.590.", "ml", null],
+    ["bayesian-insurance-pricing-lab", "Bayesian insurance pricing", "Motor pricing on 678,011 real French policies, with Poisson and Gamma models built from scratch.", "ml fin", null],
+    ["lending-strategy-lab", "Lending strategy lab", "Credit-risk backtest on 179,235 real Bondora loans: default forecasts, loan value and break-even pricing.", "fin ml", null],
+    ["uk-macro-nowcasting-lab", "UK macro nowcasting", "Next-month UK inflation on live ONS and Bank of England data. The naive baseline won, and the repo shows why.", "fin ml", null],
+    ["operations-cost-intelligence", "Operations cost intelligence", "Live GB carbon and Liverpool weather in DuckDB, with quality gates, backtests and a Power BI model.", "tools", null],
+    ["kafka-grid-pulse-uk", "Kafka grid pulse UK", "Producer, Kafka consumer and HTTP service over live GB carbon intensity, with replayable events.", "tools", null],
+    ["long-running-agent-harness", "Long-running agent harness", "Checkpoint and resume, retries, step budget and an append-only audit log, tested with a simulated crash.", "llm tools", null],
+    ["enterprise-deployment-intelligence", "Deployment intelligence", "Readiness scores from live UK public procurement notices, ending in a CIO brief and a 90-day plan.", "tools", null],
+    ["llm-serving-bench", "LLM serving benchmark", "Load-test harness for LLM endpoints. Results are from an Apple M5 laptop, not a GPU.", "llm tools", null],
     ["data-quality-monitoring","Data quality monitoring","Missing, duplicate, outlier and PSI-drift checks with root-cause analysis and an Airflow DAG.","tools","dqm"],
     ["dbt-orders-dq","dbt orders models","dbt-duckdb staging and star-schema marts with 9 tests.","tools","dbt"],
     ["log-analytics-pipeline","Clickstream log pipeline","PySpark ETL, MapReduce, DynamoDB serving and PostgreSQL tuning on 4M events.","tools","logs"],
@@ -1294,7 +1309,7 @@ function openCase(key,opener){
     ["fraud-detection","Fraud detection (ULB)","PR-AUC 0.762 on a time-ordered test set, with threshold tuning, PSI drift and p99 latency 2.3 ms.","ml","fdetect"],
     ["finrisk-service","FinRisk service","FastAPI with Prometheus metrics and alerts; Recall@5 0.90 as a CI gate (synthetic data).","fin tools","finrisk"],
     ["insurance-ops-automation","Insurance ops automation","Seven projects: data-quality controls, complaint triage, an MCP server and an agent-routing eval.","llm tools","insurance"],
-    ["qlora-finetune-pipeline","QLoRA fine-tuning","4-bit QLoRA for schema-constrained extraction, base vs tuned. GPU run in progress.","llm ml","qlora"],
+    ["qlora-finetune-pipeline","QLoRA fine-tuning","4-bit QLoRA for schema-constrained extraction, base vs tuned on synthetic data: exact match 0.22 to 1.00.","llm ml","qlora"],
     ["leetforge","LeetForge","Practice toolkit with differential fuzzing, empirical Big-O fitting and spaced repetition.","tools","leetforge"],
     ["Geographic-Data-Science-Lab","Geographic Data Science Lab","GeoPandas pipeline linking point data to ONS 2021 LSOAs, with validation and a map.","ml tools","geo"],
     ["model-grid","Model Grid","React and TypeScript spreadsheet model with a safe formula parser. Live demo.","tools","modelgrid"],
@@ -1388,10 +1403,10 @@ function openCase(key,opener){
     {k:"review reviews nlp hallucination citation grounding verifier checks",a:"Review Insights: across 22,621 real reviews, fabric complaints carry 2.75× the odds of not recommending. Its LLM analyst checks every citation and number: with checks it gave no unsupported answers; without them it invented citations 5 times. <a href='#' data-case='reviews'>Open the case study</a>."},
     {k:"projects list all portfolio work built",a:"Featured: Retail Demand Copilot, Email Uplift Targeting, Customer Retention & CLV, Review Insights, Filings Analyst Agent, Fraud Lakehouse (PR-AUC 0.994), Patient Feedback Analyser (macro-F1 0.868), Macro Forecast Agent, FinMine (his MSc dissertation), RAG Pro, a Bending Spoons financial analysis, and Fraud Detection on Azure ML. More are on <a href='https://github.com/ChrishA-tech' target='_blank' rel='noopener'>GitHub</a>."},
     {k:"deploy production mlops serve api docker azure databricks cloud endpoint",a:"Yes. FastAPI and Docker services, an MCP server, MLflow on Databricks for his fraud model, and the same model on an Azure ML managed online endpoint (p95 121 ms) with a model registry."},
-    {k:"right work visa uk authorised sponsorship relocate location based where live",a:"His MSc ends in January 2027. Once the university confirms completion he can apply for the UK Graduate visa, which lets him work without a sponsor for 18 months. A Skilled Worker visa is also possible with a sponsoring employer. He's based in Liverpool and open to relocation. Preferred locations include Liverpool, London and Manchester, on-site, hybrid or remote."},
+    {k:"right work visa uk authorised sponsorship relocate location based where live",a:"He holds a UK Student visa to May 2027 and plans to move to a Graduate visa, which doesn't need a sponsor. He would need Skilled Worker sponsorship after that. His MSc completes in January 2027. He's based in Liverpool and open to relocation. Preferred locations include Liverpool, London and Manchester, on-site, hybrid or remote."},
     {k:"looking role roles job want open seeking position",a:"AI Engineer, Machine Learning Engineer or Data Scientist roles in the UK, ideally on LLM agents, retrieval or applied ML where evaluation matters."},
-    {k:"experience filed dhl work history job career years",a:"2.5+ years. At Filed (tax-tech startup, Sep-Dec 2025) he built extraction and retrieval for US tax forms: F1 0.94, Recall@5 94.2%. At DHL Global Forwarding (Dec 2021 - Feb 2024) he automated logistics workflows, saving 250+ hours a month and cutting data-entry errors by 99%."},
-    {k:"education msc degree university liverpool study student graduate dissertation finmine",a:"MSc Data Science & AI at the University of Liverpool (Jan 2026 - Jan 2027, graduating May 2027). His dissertation, FinMine, extracts financial statements from SEC EDGAR filings: F1 0.885 on 11 held-out 10-Ks. BE in Electronics & Communication, St. Joseph's College of Engineering, First Class."},
+    {k:"experience filed dhl work history job career years",a:"2.5+ years. At Filed (tax-tech startup, Oct 2025 - Jan 2026) he built extraction and retrieval for US tax forms: F1 0.94, Recall@5 94.2%. At DHL Global Forwarding (Dec 2021 - Feb 2024) he automated logistics workflows, saving 250+ hours a month and cutting data-entry errors by 99%."},
+    {k:"education msc degree university liverpool study student graduate dissertation finmine",a:"MSc Data Science & AI at the University of Liverpool (completing January 2027, award May 2027). His dissertation, FinMine, extracts financial statements from SEC EDGAR filings: F1 0.885 on 11 held-out 10-Ks. BE in Electronics & Communication (2020), St. Joseph's College of Engineering, First Class."},
     {k:"skills stack tech tools python languages know use framework",a:"Python, SQL, PyTorch, scikit-learn, XGBoost, Hugging Face, LangGraph, RAG with BM25 + ChromaDB, Databricks, MLflow, Azure ML, PySpark, Delta Lake, Docker and FastAPI. See the <a href='#stack'>Tech Stack</a> section for where each was used."},
     {k:"fraud lakehouse xgboost transactions",a:"Fraud Lakehouse: 6.36M simulated transactions through bronze, silver and gold Delta tables to an XGBoost + SHAP model in MLflow. PR-AUC 0.994 on a held-out period. <a href='#' data-case='fraud'>Open the case study</a>."},
     {k:"contact email phone reach talk linkedin cv resume",a:"Email <a href='mailto:chrishpepfelixa@gmail.com'>chrishpepfelixa@gmail.com</a> or call +44 7587 872769. <a href='Chrish_Pep_Felix_A_CV.pdf' download>Download his CV</a>, or connect on <a href='https://www.linkedin.com/in/chrish-pep-felix' target='_blank' rel='noopener'>LinkedIn</a>."},
